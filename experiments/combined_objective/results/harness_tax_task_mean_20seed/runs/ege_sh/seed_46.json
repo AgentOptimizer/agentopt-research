@@ -1,0 +1,8990 @@
+{
+  "method": "ege_sh",
+  "seed": 46,
+  "protocol": {
+    "dataset": "HarnessTax SWE-bench Lite v14, 21 configurations x 30 tasks",
+    "source": {
+      "repo_id": "melissapan/swe-bench-lite-agent-traces-v14",
+      "revision": "2cdf7f3c08052508330cf99dc600c6a00ea89bff",
+      "license": "CC-BY-4.0 with upstream task/code terms",
+      "index_sha256": "46229c6101427587c1ba4c9a96bd1f9137db6412636ac5431a0698e82224e88e",
+      "release_manifest_sha256": "54ee7197f43304b9e5e814eec76352911f124ace19e149816506fb2e39a39c5f",
+      "publication_record_sha256": "sha256:f48cd74a7b628be67703bf1a6ad11bf3e59af79e91d6f92f69dd547f6246c7c7",
+      "source_manifest_record_sha256": "sha256:88e36bd36dd38bb31b11c7d4023316884a114a764ce8ab877e560ec1741e53da",
+      "source_repository_revision": "67d324675a2bc6919c43ed365f6fc1f4e0b134f7",
+      "standardized_pricing": {
+        "basis": "frozen_standardized_token_repricing",
+        "cache_write_multiplier": 1.25,
+        "reported_cost_basis": "provider_reported_arena_usage",
+        "reported_cost_status": "lower_bound",
+        "schedule_as_of": "2026-09-01",
+        "schedule_basis": "public direct-API Standard short-context rate card",
+        "schedule_id": "agentbrane-research-2026-09-01-v3",
+        "source": "frozen token repricing of the per-attempt token split recovered from the sealed gateway artifacts",
+        "standardized_pricing_applied": true,
+        "unit": "USD per rollout"
+      }
+    },
+    "aggregation": "three_replicate_task_mean",
+    "replicates_per_cell": 3,
+    "batch_size": 2,
+    "gittins_warm_start_questions": 2,
+    "gittins_directions": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "gittins_prior_variances": "warm/warm",
+    "gittins_recommendation_rule": "finite_lcb",
+    "gittins_beta": 1.0,
+    "gittins_grid_size": 129,
+    "gittins_eta": 1.0,
+    "gittins_eta_decay": 0.5,
+    "gittins_cost_bin_ratio": 2.0,
+    "gittins_padding": 2.0,
+    "qnehvi_mc_samples": 64,
+    "qnehvi_refit_every": 32,
+    "observation_budget_fraction": 1.0,
+    "display_cost_fraction": [
+      0.0,
+      0.3
+    ],
+    "cost_checkpoint_step": 0.005,
+    "checkpoint_rule": "latest completed recommendation at or below target; no initial backfill; carry terminal recommendation",
+    "deployment_cost_unit": "mean standardized USD per single run",
+    "search_cost_unit": "three-run sum for each observed task cell",
+    "metric_space": "quality and c_ref/(c_ref+mean deployment USD); c_ref is the full-data median positive row mean",
+    "metric_set": "GD and IGD score every returned configuration, including truly dominated returns",
+    "input_sha256": {
+      "accuracy_matrix.csv": "14250ae71ac1b133b9745d57aea9678f9fc2778bfd91eebc4e4eb5beeac2f427",
+      "acquisition_cost_matrix_usd.csv": "9ae4bdeecedb6c611511155b8841c12e44b5114b15d95d3c5209bb25c583e134",
+      "configs.json": "ce78c6940e9098dfdb8d9b0e0d152d55e6a60fe3c6ddbf6c8640a0843f0c9d71",
+      "cost_matrix_usd.csv": "b4c07745282c7441bce28fdc373113d3e3baac548a7c07c0a8e86f2921fd8b25",
+      "questions.json": "9fb6b5e0b085d1acca1bdb11646e2dd33e2f8daf1dc3ee162f449f9c4904b893",
+      "task_records.csv": "cb2a6addba617bf78c0d2c148fa3930c37ca21d3e3ca781344f070a9d94deece",
+      "metadata.json": "6eee80285a30ef54455828242ba1e6c527e6b5b4c044ae4572cdda9c71c2bf1e"
+    },
+    "source_sha256": {
+      "experiments/combined_objective/run_harness_tax_comparison.py": "5077ec651b094a1605f023525b013d5ea0f02e88be6a04519c23423f49590edf",
+      "experiments/combined_objective/run_harness_tax_task_mean_pilot.py": "145544581acfc702e63bf77bbbe667b07670ce5c7babd1fa2475ae13bd337e2c",
+      "experiments/combined_objective/offline_radial_gittins.py": "b3e6294bf0a7b8a277bb67399ed2bd65222b2eb2f389b32f2672fbc6e628b33d",
+      "experiments/combined_objective/offline_pareto_baselines.py": "6ad28df6d60859fd80d0de1032f6b1adb9779337a38df66668561ddcdc577ec1",
+      "experiments/combined_objective/offline_multiobjective_random_search.py": "9523588273892068a47ff7ada9c3630c6953cd58096b2d3f9cff9081393fb1df",
+      "experiments/combined_objective/ablation_metrics.py": "e0257b304d328466d583920568c70f9446c9e9491feabf90165f7e86727842fb",
+      "src/agentopt/model_selection/radial_gittins.py": "b58d6609c7b2a2d82f3d4d34fb4eafc15f3f4861c2f21e101ff81a4c3edf3a29",
+      "src/agentopt/model_selection/radial_gittins_dp.py": "75a20b16f9a0304f245b19493173fa49f8fe7373014598c6681606fdae42f96f",
+      "src/agentopt/model_selection/pareto_identification.py": "f595e711dac27df20f85f0abc9215d1f94e7ea402653e47ad0be9151f1b7cc00",
+      "src/agentopt/model_selection/qnehvi.py": "ba9ffa183cf7d6bd479dbb846fca1afa7c0766bc0148dd8ec44c1b99621bbb50"
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.10.0",
+      "botorch": "0.17.2",
+      "gpytorch": "1.15.2"
+    },
+    "llm_api_calls": 0,
+    "new_api_spend_usd": 0
+  },
+  "models": [
+    "harness=claude-code + model=claude-fable-5",
+    "harness=claude-code + model=claude-haiku-4-5-20251001",
+    "harness=claude-code + model=kimi-k3",
+    "harness=claude-code + model=gpt-5.6-luna",
+    "harness=claude-code + model=claude-opus-4-8",
+    "harness=claude-code + model=gpt-5.6-sol",
+    "harness=claude-code + model=claude-sonnet-4-6",
+    "harness=codex + model=claude-fable-5",
+    "harness=codex + model=claude-haiku-4-5-20251001",
+    "harness=codex + model=kimi-k3",
+    "harness=codex + model=gpt-5.6-luna",
+    "harness=codex + model=claude-opus-4-8",
+    "harness=codex + model=gpt-5.6-sol",
+    "harness=codex + model=claude-sonnet-4-6",
+    "harness=pi + model=claude-fable-5",
+    "harness=pi + model=claude-haiku-4-5-20251001",
+    "harness=pi + model=kimi-k3",
+    "harness=pi + model=gpt-5.6-luna",
+    "harness=pi + model=claude-opus-4-8",
+    "harness=pi + model=gpt-5.6-sol",
+    "harness=pi + model=claude-sonnet-4-6"
+  ],
+  "raw_truth_vectors": [
+    [
+      0.9777777777777777,
+      1.3293003
+    ],
+    [
+      0.5222222222222223,
+      0.4261638077777778
+    ],
+    [
+      0.7666666666666667,
+      0.7844254866666666
+    ],
+    [
+      0.5555555555555556,
+      0.1524602621111111
+    ],
+    [
+      0.8666666666666667,
+      0.9757606416666665
+    ],
+    [
+      0.7777777777777778,
+      1.5402761377777778
+    ],
+    [
+      0.6666666666666666,
+      0.6693482183333334
+    ],
+    [
+      0.9666666666666667,
+      0.8904665222222222
+    ],
+    [
+      0.5777777777777777,
+      0.39188765222222227
+    ],
+    [
+      0.7444444444444445,
+      0.84500357
+    ],
+    [
+      0.5555555555555556,
+      0.03548588266666666
+    ],
+    [
+      0.8888888888888888,
+      0.6937342722222222
+    ],
+    [
+      0.7333333333333333,
+      0.5612654466666667
+    ],
+    [
+      0.6888888888888889,
+      0.7446728616666666
+    ],
+    [
+      0.9666666666666667,
+      0.6656945444444444
+    ],
+    [
+      0.6,
+      0.37357035777777775
+    ],
+    [
+      0.7222222222222222,
+      0.45515754333333336
+    ],
+    [
+      0.5333333333333333,
+      0.029975707333333334
+    ],
+    [
+      0.8222222222222222,
+      0.47260265
+    ],
+    [
+      0.7444444444444445,
+      0.44066147333333333
+    ],
+    [
+      0.6444444444444445,
+      0.6794882933333334
+    ]
+  ],
+  "true_frontier": [
+    0,
+    10,
+    14,
+    15,
+    17,
+    18,
+    19
+  ],
+  "metric_cost_reference_usd": 0.6656945444444444,
+  "ground_truth_hypervolume": 0.768246485502371,
+  "full_search_cost_usd": 1184.16614684,
+  "points": [
+    {
+      "cost_fraction": 0.005973751672328293,
+      "cost_usd": 7.073914500000001,
+      "evaluations": 2,
+      "selected_arm_indices": [
+        0
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.44197931034737026,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.40231388746891916,
+      "precision": 1.0,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.014412226312618914,
+      "cost_usd": 17.0664705,
+      "evaluations": 4,
+      "selected_arm_indices": [
+        0
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.44197931034737026,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.40231388746891916,
+      "precision": 1.0,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.02032058175638025,
+      "cost_usd": 24.062945000000003,
+      "evaluations": 6,
+      "selected_arm_indices": [
+        0
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.44197931034737026,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.40231388746891916,
+      "precision": 1.0,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.02244491655239929,
+      "cost_usd": 26.578510350000002,
+      "evaluations": 8,
+      "selected_arm_indices": [
+        0,
+        1
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.297842250556768,
+      "generational_distance": 0.041837075440886384,
+      "inverted_generational_distance": 0.2081240838481749,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.025400079060074677,
+      "cost_usd": 30.07791375,
+      "evaluations": 10,
+      "selected_arm_indices": [
+        0,
+        1
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.297842250556768,
+      "generational_distance": 0.041837075440886384,
+      "inverted_generational_distance": 0.2081240838481749,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.028278519901417658,
+      "cost_usd": 33.48646595,
+      "evaluations": 12,
+      "selected_arm_indices": [
+        0,
+        1
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.297842250556768,
+      "generational_distance": 0.041837075440886384,
+      "inverted_generational_distance": 0.2081240838481749,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.031837447515795265,
+      "cost_usd": 37.70082755000001,
+      "evaluations": 14,
+      "selected_arm_indices": [
+        0,
+        1,
+        2
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.2671939658725063,
+      "generational_distance": 0.07371786411899149,
+      "inverted_generational_distance": 0.17441909149191617,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.03482408229625894,
+      "cost_usd": 41.23749935000001,
+      "evaluations": 16,
+      "selected_arm_indices": [
+        0,
+        1,
+        2
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.2671939658725063,
+      "generational_distance": 0.07371786411899149,
+      "inverted_generational_distance": 0.17441909149191617,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.03664559163914632,
+      "cost_usd": 43.39446905000001,
+      "evaluations": 18,
+      "selected_arm_indices": [
+        0,
+        1,
+        2
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.2671939658725063,
+      "generational_distance": 0.07371786411899149,
+      "inverted_generational_distance": 0.17441909149191617,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.03713600016969728,
+      "cost_usd": 43.975194230000014,
+      "evaluations": 20,
+      "selected_arm_indices": [
+        3
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.31621674796880184,
+      "generational_distance": 0.13573769715919626,
+      "inverted_generational_distance": 0.3215835596792453,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.037670823042053526,
+      "cost_usd": 44.60851337000001,
+      "evaluations": 22,
+      "selected_arm_indices": [
+        0,
+        3
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.17532864960641514,
+      "generational_distance": 0.06786884857959813,
+      "inverted_generational_distance": 0.1722051342290562,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.03815907337883513,
+      "cost_usd": 45.186682890000014,
+      "evaluations": 24,
+      "selected_arm_indices": [
+        0,
+        2,
+        3
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14885967647000742,
+      "generational_distance": 0.09107237954479934,
+      "inverted_generational_distance": 0.12970852167645236,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.04102088230576934,
+      "cost_usd": 48.575540140000015,
+      "evaluations": 26,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.043723500944665816,
+      "cost_usd": 51.77588964000002,
+      "evaluations": 28,
+      "selected_arm_indices": [
+        0,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.15296936780905945,
+      "generational_distance": 0.08935542111773909,
+      "inverted_generational_distance": 0.14468402717871917,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.05244688767343347,
+      "cost_usd": 62.10582889000001,
+      "evaluations": 30,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.058907051072306274,
+      "cost_usd": 69.75573569000001,
+      "evaluations": 32,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.06534383092819071,
+      "cost_usd": 77.37795249000001,
+      "evaluations": 34,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.07242553683776952,
+      "cost_usd": 85.76386889000001,
+      "evaluations": 36,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.07631000175198356,
+      "cost_usd": 90.36372074000002,
+      "evaluations": 38,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.08002151053115983,
+      "cost_usd": 94.75876379000002,
+      "evaluations": 40,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.08328680481466753,
+      "cost_usd": 98.62541474000001,
+      "evaluations": 42,
+      "selected_arm_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14167276446371446,
+      "generational_distance": 0.10138642620710475,
+      "inverted_generational_distance": 0.12554616603920601,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.0854548025292204,
+      "cost_usd": 101.19268424,
+      "evaluations": 44,
+      "selected_arm_indices": [
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14035164654110877,
+      "generational_distance": 0.1039788603567281,
+      "inverted_generational_distance": 0.160279780198929,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.09140028325317769,
+      "cost_usd": 108.23312124,
+      "evaluations": 46,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.09381892020513151,
+      "cost_usd": 111.09718924,
+      "evaluations": 48,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.09558825751948652,
+      "cost_usd": 113.19237859,
+      "evaluations": 50,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.09933570787672054,
+      "cost_usd": 117.62998243999999,
+      "evaluations": 52,
+      "selected_arm_indices": [
+        3,
+        7,
+        8
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13587010242331554,
+      "generational_distance": 0.07759845384145204,
+      "inverted_generational_distance": 0.12212047705313588,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.10028843220768592,
+      "cost_usd": 118.75816633999999,
+      "evaluations": 54,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.1097844857218043,
+      "cost_usd": 130.00307143999999,
+      "evaluations": 56,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.1136667748011434,
+      "cost_usd": 134.60034674,
+      "evaluations": 58,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.1176400347297062,
+      "cost_usd": 139.30534663999998,
+      "evaluations": 60,
+      "selected_arm_indices": [
+        2,
+        3,
+        7
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.13374773036205267,
+      "generational_distance": 0.11514572072955265,
+      "inverted_generational_distance": 0.12974895002290562,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "cost_fraction": 0.11775425457154255,
+      "cost_usd": 139.44060191,
+      "evaluations": 62,
+      "selected_arm_indices": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.058337898606943606,
+      "generational_distance": 0.08635929054716449,
+      "inverted_generational_distance": 0.09299916983780714,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.11788937935147906,
+      "cost_usd": 139.6006121,
+      "evaluations": 64,
+      "selected_arm_indices": [
+        7,
+        10
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.0649418147859997,
+      "generational_distance": 0.03611001177712997,
+      "inverted_generational_distance": 0.14257355165464222,
+      "precision": 0.5,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.117939984724855,
+      "cost_usd": 139.66053727,
+      "evaluations": 66,
+      "selected_arm_indices": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.058337898606943606,
+      "generational_distance": 0.08635929054716449,
+      "inverted_generational_distance": 0.09299916983780714,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.12001786058422326,
+      "cost_usd": 142.12108751999997,
+      "evaluations": 68,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.12392822549573229,
+      "cost_usd": 146.75160926999996,
+      "evaluations": 70,
+      "selected_arm_indices": [
+        2,
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.08791891856967278,
+      "inverted_generational_distance": 0.10295955558365759,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.12576479674530192,
+      "cost_usd": 148.92641476999995,
+      "evaluations": 72,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.12738911104032954,
+      "cost_usd": 150.84987276999993,
+      "evaluations": 74,
+      "selected_arm_indices": [
+        3,
+        10,
+        12
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.14435251048938558,
+      "generational_distance": 0.06530547548937211,
+      "inverted_generational_distance": 0.12946302291346232,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.13107064628066184,
+      "cost_usd": 155.20942216999993,
+      "evaluations": 76,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.13423266827393704,
+      "cost_usd": 158.95378156999993,
+      "evaluations": 78,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.13606613134480233,
+      "cost_usd": 161.12490646999993,
+      "evaluations": 80,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.13816943670161097,
+      "cost_usd": 163.61556946999994,
+      "evaluations": 82,
+      "selected_arm_indices": [
+        3,
+        10,
+        11
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.07139874426782979,
+      "inverted_generational_distance": 0.10844927949899315,
+      "precision": 0.3333333333333333,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.14141551898512972,
+      "cost_usd": 167.45947021999993,
+      "evaluations": 84,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.08882328062987307,
+      "inverted_generational_distance": 0.10249352576259228,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.14308663118951145,
+      "cost_usd": 169.43834471999995,
+      "evaluations": 86,
+      "selected_arm_indices": [
+        3,
+        10,
+        14
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.035251360658137276,
+      "generational_distance": 0.04524589905306542,
+      "inverted_generational_distance": 0.11153800922281003,
+      "precision": 0.6666666666666666,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.14437543935555525,
+      "cost_usd": 170.96450771999994,
+      "evaluations": 88,
+      "selected_arm_indices": [
+        3,
+        10,
+        14
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.035251360658137276,
+      "generational_distance": 0.04524589905306542,
+      "inverted_generational_distance": 0.11153800922281003,
+      "precision": 0.6666666666666666,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.1507562099257689,
+      "cost_usd": 178.52040021999994,
+      "evaluations": 90,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.08882328062987307,
+      "inverted_generational_distance": 0.10249352576259228,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.15343893764812225,
+      "cost_usd": 181.69719556999993,
+      "evaluations": 92,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.08882328062987307,
+      "inverted_generational_distance": 0.10249352576259228,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.15610707168356255,
+      "cost_usd": 184.85670956999994,
+      "evaluations": 94,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07757793448180772,
+      "generational_distance": 0.08882328062987307,
+      "inverted_generational_distance": 0.10249352576259228,
+      "precision": 0.25,
+      "recall": 0.14285714285714285
+    },
+    {
+      "cost_fraction": 0.1568102938219611,
+      "cost_usd": 185.68944141999992,
+      "evaluations": 96,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        15
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.07087319159026129,
+      "generational_distance": 0.05354905820087234,
+      "inverted_generational_distance": 0.07817281907144961,
+      "precision": 0.5,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.15896525958146174,
+      "cost_usd": 188.24127891999993,
+      "evaluations": 98,
+      "selected_arm_indices": [
+        3,
+        10,
+        15,
+        16
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.1397482970544741,
+      "generational_distance": 0.03982076510085416,
+      "inverted_generational_distance": 0.11057419527303759,
+      "precision": 0.5,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.16160033482687963,
+      "cost_usd": 191.36164581999992,
+      "evaluations": 100,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        15,
+        16
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.05813380618853159,
+      "generational_distance": 0.04754831920954195,
+      "inverted_generational_distance": 0.05791838095286796,
+      "precision": 0.4,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.16343494680746815,
+      "cost_usd": 193.53413121999992,
+      "evaluations": 102,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        15,
+        16
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.05813380618853159,
+      "generational_distance": 0.04754831920954195,
+      "inverted_generational_distance": 0.05791838095286796,
+      "precision": 0.4,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.1636310391806707,
+      "cost_usd": 193.7663371699999,
+      "evaluations": 104,
+      "selected_arm_indices": [
+        10,
+        17
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.23679634781981973,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.3592926836016009,
+      "precision": 1.0,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.16375231211216199,
+      "cost_usd": 193.9099444699999,
+      "evaluations": 106,
+      "selected_arm_indices": [
+        10,
+        17
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.23679634781981973,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.3592926836016009,
+      "precision": 1.0,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.16395705816122527,
+      "cost_usd": 194.1523978099999,
+      "evaluations": 108,
+      "selected_arm_indices": [
+        10,
+        11,
+        16,
+        17
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.056195476903757924,
+      "generational_distance": 0.025500974722128374,
+      "inverted_generational_distance": 0.07325459965893193,
+      "precision": 0.5,
+      "recall": 0.2857142857142857
+    },
+    {
+      "cost_fraction": 0.16559098174970416,
+      "cost_usd": 196.08723480999993,
+      "evaluations": 110,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.16719103361325063,
+      "cost_usd": 197.98196205999992,
+      "evaluations": 112,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.1678746120977058,
+      "cost_usd": 198.79143255999992,
+      "evaluations": 114,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.1696681644684332,
+      "cost_usd": 200.91529655999992,
+      "evaluations": 116,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.1723254719825832,
+      "cost_usd": 204.0619901599999,
+      "evaluations": 118,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.17767436007307832,
+      "cost_usd": 210.3959623599999,
+      "evaluations": 120,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.17926945085070317,
+      "cost_usd": 212.28481485999993,
+      "evaluations": 122,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.18512656120511456,
+      "cost_usd": 219.22060665999993,
+      "evaluations": 124,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.1865036008243871,
+      "cost_usd": 220.85125035999994,
+      "evaluations": 126,
+      "selected_arm_indices": [
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.08084538347449821,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.11022932863427923,
+      "precision": 1.0,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.1875000125214692,
+      "cost_usd": 222.03116735999993,
+      "evaluations": 128,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.18838957139191234,
+      "cost_usd": 223.08455285999995,
+      "evaluations": 130,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.18875059421049303,
+      "cost_usd": 223.51206385999996,
+      "evaluations": 132,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.19555612717688078,
+      "cost_usd": 231.57094560999994,
+      "evaluations": 134,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.19702772557094927,
+      "cost_usd": 233.31356260999993,
+      "evaluations": 136,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.19761568803876509,
+      "cost_usd": 234.00980785999994,
+      "evaluations": 137,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.20618558469311624,
+      "cost_usd": 244.15798935999993,
+      "evaluations": 139,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.21653256854559036,
+      "cost_usd": 256.4105373599999,
+      "evaluations": 141,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.22064458780318694,
+      "cost_usd": 261.27985135999995,
+      "evaluations": 143,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.22716133042464506,
+      "cost_usd": 268.99675736,
+      "evaluations": 145,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.23332608105485064,
+      "cost_usd": 276.29684636,
+      "evaluations": 147,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.23980424336380618,
+      "cost_usd": 283.96806686,
+      "evaluations": 148,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.24372655233404195,
+      "cost_usd": 288.61273236000005,
+      "evaluations": 150,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.2555622774452528,
+      "cost_usd": 302.62819736000006,
+      "evaluations": 152,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.25946966705637053,
+      "cost_usd": 307.25519586,
+      "evaluations": 154,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.26214633705614915,
+      "cost_usd": 310.42481786,
+      "evaluations": 156,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.26645434781427907,
+      "cost_usd": 315.52621836000003,
+      "evaluations": 158,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.2671991799498317,
+      "cost_usd": 316.40822336,
+      "evaluations": 159,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.26987679301828604,
+      "cost_usd": 319.57896211,
+      "evaluations": 161,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.2723016858491296,
+      "cost_usd": 322.45043811,
+      "evaluations": 163,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.27461342796175897,
+      "cost_usd": 325.18792486,
+      "evaluations": 165,
+      "selected_arm_indices": [
+        10,
+        11,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.048199587128121224,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.08095747319780579,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.276510536324462,
+      "cost_usd": 327.43441636,
+      "evaluations": 167,
+      "selected_arm_indices": [
+        10,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.06791155222172429,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.2793800035939558,
+      "cost_usd": 330.83234236,
+      "evaluations": 169,
+      "selected_arm_indices": [
+        10,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.06791155222172429,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.2832754892589613,
+      "cost_usd": 335.44524461,
+      "evaluations": 170,
+      "selected_arm_indices": [
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.06791155222172429,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.2878675758631181,
+      "cost_usd": 340.88303811,
+      "evaluations": 172,
+      "selected_arm_indices": [
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.06791155222172429,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.29531368933590213,
+      "cost_usd": 349.70047361,
+      "evaluations": 174,
+      "selected_arm_indices": [
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.06791155222172429,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3017143836305551,
+      "cost_usd": 357.27995911,
+      "evaluations": 176,
+      "selected_arm_indices": [
+        7,
+        10,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.019054942432335742,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.06795198056817756,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3043911372334668,
+      "cost_usd": 360.44968011000003,
+      "evaluations": 178,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.30742919739892605,
+      "cost_usd": 364.04724811,
+      "evaluations": 180,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.30937623456609437,
+      "cost_usd": 366.35286361,
+      "evaluations": 181,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.30974484338096786,
+      "cost_usd": 366.78935769,
+      "evaluations": 183,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.30990593645098097,
+      "cost_usd": 366.98011865,
+      "evaluations": 185,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.31005023184437314,
+      "cost_usd": 367.15098837,
+      "evaluations": 187,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3102308942544335,
+      "cost_usd": 367.36492268,
+      "evaluations": 189,
+      "selected_arm_indices": [
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.057634834346140425,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.31065595259725404,
+      "cost_usd": 367.86826238000003,
+      "evaluations": 191,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3106838087474134,
+      "cost_usd": 367.90124869000005,
+      "evaluations": 192,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3108633823913378,
+      "cost_usd": 368.11389372,
+      "evaluations": 194,
+      "selected_arm_indices": [
+        3,
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.04159154414269124,
+      "inverted_generational_distance": 0.05378927100914329,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3110609032971872,
+      "cost_usd": 368.34779129000003,
+      "evaluations": 196,
+      "selected_arm_indices": [
+        3,
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.04159154414269124,
+      "inverted_generational_distance": 0.05378927100914329,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.31114443196439656,
+      "cost_usd": 368.44670311,
+      "evaluations": 198,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.31147607098401214,
+      "cost_usd": 368.83941881,
+      "evaluations": 200,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.311578626719391,
+      "cost_usd": 368.96086183999995,
+      "evaluations": 202,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3116356819984837,
+      "cost_usd": 369.02842476999996,
+      "evaluations": 203,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.312573462353853,
+      "cost_usd": 370.13891251999996,
+      "evaluations": 205,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3130296946498376,
+      "cost_usd": 370.67916735999995,
+      "evaluations": 207,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.31370922327185347,
+      "cost_usd": 371.48384215,
+      "evaluations": 209,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3155176109341038,
+      "cost_usd": 373.62527359999996,
+      "evaluations": 211,
+      "selected_arm_indices": [
+        3,
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.04159154414269124,
+      "inverted_generational_distance": 0.05378927100914329,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.31648475656907754,
+      "cost_usd": 374.77053471999994,
+      "evaluations": 213,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3165353435497642,
+      "cost_usd": 374.83043810999993,
+      "evaluations": 214,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3196191880421481,
+      "cost_usd": 378.4822223599999,
+      "evaluations": 216,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.32359123517637134,
+      "cost_usd": 383.1857861099999,
+      "evaluations": 218,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.33104992120921345,
+      "cost_usd": 392.0181096099999,
+      "evaluations": 220,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.33336279027518756,
+      "cost_usd": 394.7569308599999,
+      "evaluations": 222,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.33656778816347194,
+      "cost_usd": 398.5521808599999,
+      "evaluations": 224,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3374120693926456,
+      "cost_usd": 399.5519501099999,
+      "evaluations": 225,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.33905010291959303,
+      "cost_usd": 401.4916539599999,
+      "evaluations": 227,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.34035935804746276,
+      "cost_usd": 403.0420295599999,
+      "evaluations": 229,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.34216367778393014,
+      "cost_usd": 405.1786439099999,
+      "evaluations": 231,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3449341097108642,
+      "cost_usd": 408.45929560999986,
+      "evaluations": 233,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.34772331425687647,
+      "cost_usd": 411.76217720999983,
+      "evaluations": 235,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3487628672396103,
+      "cost_usd": 412.99318065999984,
+      "evaluations": 236,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.35126180314307004,
+      "cost_usd": 415.95233595999986,
+      "evaluations": 238,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3532866137715434,
+      "cost_usd": 418.35004815999986,
+      "evaluations": 240,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.35884031822218126,
+      "cost_usd": 424.92655695999986,
+      "evaluations": 242,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.35989161875405523,
+      "cost_usd": 426.17147145999985,
+      "evaluations": 244,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.3617603529734088,
+      "cost_usd": 428.3843632599998,
+      "evaluations": 246,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.36356151432706824,
+      "cost_usd": 430.51723755999984,
+      "evaluations": 247,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.36611759905223723,
+      "cost_usd": 433.5440665599998,
+      "evaluations": 249,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.37261341006704013,
+      "cost_usd": 441.2361860599998,
+      "evaluations": 251,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.380034692142576,
+      "cost_usd": 450.02421705999984,
+      "evaluations": 253,
+      "selected_arm_indices": [
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.018055005888564984,
+      "inverted_generational_distance": 0.060986272627806426,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.38367675158795783,
+      "cost_usd": 454.33702055999987,
+      "evaluations": 255,
+      "selected_arm_indices": [
+        0,
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.388544687152053,
+      "cost_usd": 460.10146505999984,
+      "evaluations": 257,
+      "selected_arm_indices": [
+        0,
+        7,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.014444004710851988,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3913330403817169,
+      "cost_usd": 463.40333855999984,
+      "evaluations": 259,
+      "selected_arm_indices": [
+        0,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3933124543400157,
+      "cost_usd": 465.74729355999983,
+      "evaluations": 260,
+      "selected_arm_indices": [
+        0,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.39396990198963605,
+      "cost_usd": 466.5258208099998,
+      "evaluations": 262,
+      "selected_arm_indices": [
+        0,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.0,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3969557640322517,
+      "cost_usd": 470.06157755999976,
+      "evaluations": 264,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.3991612148948433,
+      "cost_usd": 472.6731978099998,
+      "evaluations": 266,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.40125309280117455,
+      "cost_usd": 475.1503288099998,
+      "evaluations": 268,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.4028282834996906,
+      "cost_usd": 477.01561630999976,
+      "evaluations": 270,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.40926034628102015,
+      "cost_usd": 484.63224730999974,
+      "evaluations": 272,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.41420196069519294,
+      "cost_usd": 490.48393980999975,
+      "evaluations": 273,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.41878472386105575,
+      "cost_usd": 495.9106928099998,
+      "evaluations": 275,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.4232974879814119,
+      "cost_usd": 501.2545553099998,
+      "evaluations": 277,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.434173296696572,
+      "cost_usd": 514.1333198099998,
+      "evaluations": 279,
+      "selected_arm_indices": [
+        0,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.013017248792527303,
+      "generational_distance": 0.01569170712885862,
+      "inverted_generational_distance": 0.0474503624833329,
+      "precision": 0.8,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.43921062952011025,
+      "cost_usd": 520.0983588099997,
+      "evaluations": 281,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.44332190901665014,
+      "cost_usd": 524.9667968099997,
+      "evaluations": 283,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.44803965493001546,
+      "cost_usd": 530.5533918099997,
+      "evaluations": 285,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.45272343263705495,
+      "cost_usd": 536.0997628099997,
+      "evaluations": 286,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.46225561697632334,
+      "cost_usd": 547.3874528099997,
+      "evaluations": 288,
+      "selected_arm_indices": [
+        4,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.04215742036766281,
+      "inverted_generational_distance": 0.06635444336819304,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.46460147170069027,
+      "cost_usd": 550.1653345599997,
+      "evaluations": 290,
+      "selected_arm_indices": [
+        4,
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.04215742036766281,
+      "inverted_generational_distance": 0.06635444336819304,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.46627485554575954,
+      "cost_usd": 552.1468990599997,
+      "evaluations": 292,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.47496651931901096,
+      "cost_usd": 562.4392730599997,
+      "evaluations": 294,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.47944807223636277,
+      "cost_usd": 567.7461763099997,
+      "evaluations": 296,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48056321431631815,
+      "cost_usd": 569.0666898099996,
+      "evaluations": 298,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.4815480919478163,
+      "cost_usd": 570.2329485599996,
+      "evaluations": 299,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48166704229982205,
+      "cost_usd": 570.3738055399996,
+      "evaluations": 301,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.4819092034194971,
+      "cost_usd": 570.6605645399997,
+      "evaluations": 303,
+      "selected_arm_indices": [
+        11,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.019614633911073275,
+      "inverted_generational_distance": 0.07126299050339029,
+      "precision": 0.75,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48203431734071106,
+      "cost_usd": 570.8087202099996,
+      "evaluations": 305,
+      "selected_arm_indices": [
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.01672483032837957,
+      "generational_distance": 0.043911085072059194,
+      "inverted_generational_distance": 0.06575487641101381,
+      "precision": 0.6,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48211055789212426,
+      "cost_usd": 570.8990016899995,
+      "evaluations": 307,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.4821607803547057,
+      "cost_usd": 570.9584734299995,
+      "evaluations": 309,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.4822889496748683,
+      "cost_usd": 571.1102471999994,
+      "evaluations": 311,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48235234647961595,
+      "cost_usd": 571.1853195499995,
+      "evaluations": 312,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48249453580874796,
+      "cost_usd": 571.3536953399995,
+      "evaluations": 314,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.4827231200413933,
+      "cost_usd": 571.6243770499995,
+      "evaluations": 316,
+      "selected_arm_indices": [
+        3,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.011639554522480333,
+      "generational_distance": 0.05921552041991538,
+      "inverted_generational_distance": 0.06406598888472717,
+      "precision": 0.5,
+      "recall": 0.42857142857142855
+    },
+    {
+      "cost_fraction": 0.48293719506006905,
+      "cost_usd": 571.8778774399995,
+      "evaluations": 318,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.4831255000463204,
+      "cost_usd": 572.1008618299994,
+      "evaluations": 320,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.48321015852964844,
+      "cost_usd": 572.2011115399994,
+      "evaluations": 322,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.4833822176875156,
+      "cost_usd": 572.4048581699994,
+      "evaluations": 324,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.48344185045964677,
+      "cost_usd": 572.4754732799994,
+      "evaluations": 325,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_pull",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.48487929106250666,
+      "cost_usd": 574.1776417799994,
+      "evaluations": 327,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.48744158944276084,
+      "cost_usd": 577.2118287799993,
+      "evaluations": 329,
+      "selected_arm_indices": [
+        3,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.008623161252276024,
+      "generational_distance": 0.05075616035992747,
+      "inverted_generational_distance": 0.060714550603061176,
+      "precision": 0.5714285714285714,
+      "recall": 0.5714285714285714
+    },
+    {
+      "cost_fraction": 0.489687529344942,
+      "cost_usd": 579.8713947799994,
+      "evaluations": 331,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04750146067486136,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.49248154478680295,
+      "cost_usd": 583.1799732799993,
+      "evaluations": 333,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        11,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04750146067486136,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.49514359099409583,
+      "cost_usd": 586.3322782799994,
+      "evaluations": 335,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.4979301999583918,
+      "cost_usd": 589.6320862799995,
+      "evaluations": 337,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.49859509567602484,
+      "cost_usd": 590.4194332799995,
+      "evaluations": 338,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5002633163942675,
+      "cost_usd": 592.3948837799995,
+      "evaluations": 340,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5081647191872525,
+      "cost_usd": 601.7514574799994,
+      "evaluations": 342,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5094820768098824,
+      "cost_usd": 603.3114277799995,
+      "evaluations": 344,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5150521931889072,
+      "cost_usd": 609.9073710299995,
+      "evaluations": 346,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5202934198669052,
+      "cost_usd": 616.1138542299994,
+      "evaluations": 348,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5256480742512758,
+      "cost_usd": 622.4546546799995,
+      "evaluations": 350,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.527415385456367,
+      "cost_usd": 624.5474447799995,
+      "evaluations": 352,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5320803870819762,
+      "cost_usd": 630.0715817799995,
+      "evaluations": 354,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5347949583510317,
+      "cost_usd": 633.2860851799995,
+      "evaluations": 356,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5365372951468486,
+      "cost_usd": 635.3493014299995,
+      "evaluations": 358,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5387788696987671,
+      "cost_usd": 638.0036981299995,
+      "evaluations": 360,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.541300967470241,
+      "cost_usd": 640.9902809299995,
+      "evaluations": 362,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5444156609698335,
+      "cost_usd": 644.6785955299995,
+      "evaluations": 364,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.550005109053333,
+      "cost_usd": 651.2974307299994,
+      "evaluations": 366,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5512568266049244,
+      "cost_usd": 652.7796722799993,
+      "evaluations": 368,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.552696294203748,
+      "cost_usd": 654.4842410799993,
+      "evaluations": 370,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.02970824581620803,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.7142857142857143,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5537047962059264,
+      "cost_usd": 655.6784750099993,
+      "evaluations": 372,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5645322206633934,
+      "cost_usd": 668.4999445099992,
+      "evaluations": 374,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5711386018885924,
+      "cost_usd": 676.3229975099993,
+      "evaluations": 376,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5759929426965439,
+      "cost_usd": 682.0713435599993,
+      "evaluations": 378,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5776498227764514,
+      "cost_usd": 684.0333648599993,
+      "evaluations": 380,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5815514051788271,
+      "cost_usd": 688.6534866599993,
+      "evaluations": 382,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5835265271718358,
+      "cost_usd": 690.9923592599994,
+      "evaluations": 384,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5845728001152958,
+      "cost_usd": 692.2313202599993,
+      "evaluations": 386,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5854080326142482,
+      "cost_usd": 693.2203743099993,
+      "evaluations": 388,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.004915579716423757,
+      "generational_distance": 0.04363182630368238,
+      "inverted_generational_distance": 0.036901922583003774,
+      "precision": 0.625,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5862363210285196,
+      "cost_usd": 694.2012054099994,
+      "evaluations": 390,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.003398552382130271,
+      "generational_distance": 0.04139999707485328,
+      "inverted_generational_distance": 0.022051280308332893,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5873781643446863,
+      "cost_usd": 695.5533376099994,
+      "evaluations": 392,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.003398552382130271,
+      "generational_distance": 0.04139999707485328,
+      "inverted_generational_distance": 0.022051280308332893,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5911937349570173,
+      "cost_usd": 700.0716071599994,
+      "evaluations": 394,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.003398552382130271,
+      "generational_distance": 0.04139999707485328,
+      "inverted_generational_distance": 0.022051280308332893,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.5934586634530372,
+      "cost_usd": 702.7536588099995,
+      "evaluations": 396,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.003398552382130271,
+      "generational_distance": 0.04139999707485328,
+      "inverted_generational_distance": 0.022051280308332893,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.6055776715316722,
+      "cost_usd": 717.1045779099994,
+      "evaluations": 398,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.003398552382130271,
+      "generational_distance": 0.04139999707485328,
+      "inverted_generational_distance": 0.022051280308332893,
+      "precision": 0.5555555555555556,
+      "recall": 0.7142857142857143
+    },
+    {
+      "cost_fraction": 0.6061651890365903,
+      "cost_usd": 717.8002962499994,
+      "evaluations": 400,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.037259997367367945,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6094793426378166,
+      "cost_usd": 721.7248047499994,
+      "evaluations": 402,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.037259997367367945,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6141673564058289,
+      "cost_usd": 727.2761919499994,
+      "evaluations": 404,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.037259997367367945,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6175589938975083,
+      "cost_usd": 731.2924542499995,
+      "evaluations": 406,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.037259997367367945,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6192549641423589,
+      "cost_usd": 733.3007647999996,
+      "evaluations": 408,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.03613069222587086,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.5454545454545454,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6225140247989218,
+      "cost_usd": 737.1600340999995,
+      "evaluations": 410,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.03613069222587086,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.5454545454545454,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6250804744547493,
+      "cost_usd": 740.1991368999995,
+      "evaluations": 412,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.03613069222587086,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.5454545454545454,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6302124532874638,
+      "cost_usd": 746.2762524999995,
+      "evaluations": 414,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.025634072476857655,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6313800109850805,
+      "cost_usd": 747.6588347999996,
+      "evaluations": 416,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.00132631327303101,
+      "generational_distance": 0.025722564884186287,
+      "inverted_generational_distance": 0.0033636233206029128,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6345923691580876,
+      "cost_usd": 751.4628005999995,
+      "evaluations": 418,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.635625861293685,
+      "cost_usd": 752.6866269999994,
+      "evaluations": 420,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6374939199743889,
+      "cost_usd": 754.8987188499993,
+      "evaluations": 422,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6403900088037745,
+      "cost_usd": 758.3281691999994,
+      "evaluations": 424,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6449901343980895,
+      "cost_usd": 763.7754821999994,
+      "evaluations": 426,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6454154986017058,
+      "cost_usd": 764.2791840899994,
+      "evaluations": 428,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6513123786709716,
+      "cost_usd": 771.2620698399994,
+      "evaluations": 430,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6594606985885344,
+      "cost_usd": 780.9110344399994,
+      "evaluations": 432,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6609762749329429,
+      "cost_usd": 782.7057286399994,
+      "evaluations": 434,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6625579784421997,
+      "cost_usd": 784.5787283899994,
+      "evaluations": 436,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025866151280484015,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6659828253784362,
+      "cost_usd": 788.6343161899994,
+      "evaluations": 438,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025866151280484015,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6680709070269434,
+      "cost_usd": 791.1069517899995,
+      "evaluations": 440,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025866151280484015,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6695530768260748,
+      "cost_usd": 792.8620870899995,
+      "evaluations": 442,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        8,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.037389225124035905,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6712952733544127,
+      "cost_usd": 794.9251372399995,
+      "evaluations": 444,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.675551982358847,
+      "cost_usd": 799.9657879399995,
+      "evaluations": 446,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6782545483868828,
+      "cost_usd": 803.1660751399994,
+      "evaluations": 448,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6844884371614429,
+      "cost_usd": 810.5480351899994,
+      "evaluations": 450,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6860603452547179,
+      "cost_usd": 812.4094355399994,
+      "evaluations": 452,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6907657953428405,
+      "cost_usd": 817.9814702399995,
+      "evaluations": 454,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.6913947618877696,
+      "cost_usd": 818.7262711299994,
+      "evaluations": 456,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7002512450155692,
+      "cost_usd": 829.2138186299994,
+      "evaluations": 458,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7076323626259015,
+      "cost_usd": 837.9542882299994,
+      "evaluations": 460,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.709334498601819,
+      "cost_usd": 839.9699000299994,
+      "evaluations": 462,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7137457430154003,
+      "cost_usd": 845.1935463299994,
+      "evaluations": 464,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7146726322048346,
+      "cost_usd": 846.2911371299995,
+      "evaluations": 466,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7200954190469817,
+      "cost_usd": 852.7126177299995,
+      "evaluations": 468,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.03878384560327323,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.733146833108465,
+      "cost_usd": 868.1676604299995,
+      "evaluations": 470,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7349702232262807,
+      "cost_usd": 870.3268572799994,
+      "evaluations": 472,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7364199572898503,
+      "cost_usd": 872.0435832799994,
+      "evaluations": 474,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.002438799984846307,
+      "generational_distance": 0.025994715089182024,
+      "inverted_generational_distance": 0.011369895956039263,
+      "precision": 0.75,
+      "recall": 0.8571428571428571
+    },
+    {
+      "cost_fraction": 0.7375445268475544,
+      "cost_usd": 873.3752604799995,
+      "evaluations": 476,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7432282783785036,
+      "cost_usd": 880.1057666299995,
+      "evaluations": 478,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7450371475610216,
+      "cost_usd": 882.2477682799995,
+      "evaluations": 480,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7486940729946324,
+      "cost_usd": 886.5781755799995,
+      "evaluations": 482,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.749480570339186,
+      "cost_usd": 887.5095191099995,
+      "evaluations": 484,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.752282504644481,
+      "cost_usd": 890.8274748599995,
+      "evaluations": 486,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7589606413410104,
+      "cost_usd": 898.7354982599995,
+      "evaluations": 488,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7644276834172223,
+      "cost_usd": 905.2093844099995,
+      "evaluations": 490,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7666745802374871,
+      "cost_usd": 907.8700835599996,
+      "evaluations": 492,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7689402793601648,
+      "cost_usd": 910.5530477599996,
+      "evaluations": 494,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7723278229161976,
+      "cost_usd": 914.5644621599996,
+      "evaluations": 496,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7754823862432851,
+      "cost_usd": 918.2999892599996,
+      "evaluations": 498,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7773549467415879,
+      "cost_usd": 920.5174120099996,
+      "evaluations": 500,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7781088491415024,
+      "cost_usd": 921.4101577099997,
+      "evaluations": 502,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023150308395767656,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7794488018197936,
+      "cost_usd": 922.9968843099997,
+      "evaluations": 504,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7823688850861725,
+      "cost_usd": 926.4547480599997,
+      "evaluations": 506,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7849770510164703,
+      "cost_usd": 929.5432498599997,
+      "evaluations": 508,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7866560659125688,
+      "cost_usd": 931.5314824599997,
+      "evaluations": 510,
+      "selected_arm_indices": [
+        0,
+        3,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.023106413412606244,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7870761315691723,
+      "cost_usd": 932.0289099899996,
+      "evaluations": 511,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7888051875006088,
+      "cost_usd": 934.0763994899996,
+      "evaluations": 512,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.7990837106896731,
+      "cost_usd": 946.2478786899995,
+      "evaluations": 514,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8045011469735249,
+      "cost_usd": 952.6630233399995,
+      "evaluations": 516,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8070554848576738,
+      "cost_usd": 955.6877837899995,
+      "evaluations": 518,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.812023059649182,
+      "cost_usd": 961.5702176899994,
+      "evaluations": 520,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8156956076371525,
+      "cost_usd": 965.9191246899994,
+      "evaluations": 522,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.821811094361144,
+      "cost_usd": 973.1608770399995,
+      "evaluations": 524,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8231161119502077,
+      "cost_usd": 974.7062346899995,
+      "evaluations": 525,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8232629917613424,
+      "cost_usd": 974.8801647899995,
+      "evaluations": 526,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8254241930478591,
+      "cost_usd": 977.4393861899996,
+      "evaluations": 528,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8282754723290733,
+      "cost_usd": 980.8157745899997,
+      "evaluations": 530,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8300296354214257,
+      "cost_usd": 982.8929951399997,
+      "evaluations": 532,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8314578652391021,
+      "cost_usd": 984.5842565399996,
+      "evaluations": 534,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8554323722588809,
+      "cost_usd": 1012.9740561399996,
+      "evaluations": 536,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8578136843809382,
+      "cost_usd": 1015.7939253399995,
+      "evaluations": 538,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8586795325583549,
+      "cost_usd": 1016.8192334399995,
+      "evaluations": 540,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8623997141492201,
+      "cost_usd": 1021.2245465399994,
+      "evaluations": 542,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8660367091870304,
+      "cost_usd": 1025.5313529399994,
+      "evaluations": 544,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.870203318588225,
+      "cost_usd": 1030.4653107399993,
+      "evaluations": 546,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8715593429977093,
+      "cost_usd": 1032.0710689399993,
+      "evaluations": 548,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8724537590835149,
+      "cost_usd": 1033.1302061899994,
+      "evaluations": 550,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8741573981424285,
+      "cost_usd": 1035.1475978899994,
+      "evaluations": 552,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8764743801869851,
+      "cost_usd": 1037.8912895899994,
+      "evaluations": 554,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8812304546745299,
+      "cost_usd": 1043.5232719899993,
+      "evaluations": 556,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8832093199344878,
+      "cost_usd": 1045.8665772399993,
+      "evaluations": 558,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8847670594078907,
+      "cost_usd": 1047.7111995899993,
+      "evaluations": 560,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8904593395984598,
+      "cost_usd": 1054.4518050899992,
+      "evaluations": 562,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8931059421958768,
+      "cost_usd": 1057.5858222899992,
+      "evaluations": 564,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8975530678496989,
+      "cost_usd": 1062.851957939999,
+      "evaluations": 566,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.8997594077344964,
+      "cost_usd": 1065.464630939999,
+      "evaluations": 568,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9054005306612292,
+      "cost_usd": 1072.144657739999,
+      "evaluations": 570,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9060579281067459,
+      "cost_usd": 1072.923125539999,
+      "evaluations": 572,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9093969288124757,
+      "cost_usd": 1076.8770571399991,
+      "evaluations": 574,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9180180075582604,
+      "cost_usd": 1087.0858467399992,
+      "evaluations": 576,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9226863463422663,
+      "cost_usd": 1092.6139354899992,
+      "evaluations": 578,
+      "selected_arm_indices": [
+        0,
+        7,
+        8,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.01078418492946221,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.7777777777777778,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9248666014583998,
+      "cost_usd": 1095.1957197899992,
+      "evaluations": 580,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9319254696098886,
+      "cost_usd": 1103.5545924899993,
+      "evaluations": 582,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9334179608491596,
+      "cost_usd": 1105.3219500899993,
+      "evaluations": 584,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9360969946219674,
+      "cost_usd": 1108.4943711899994,
+      "evaluations": 586,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9379956943998659,
+      "cost_usd": 1110.7427471899994,
+      "evaluations": 588,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9423667717303678,
+      "cost_usd": 1115.9188289899994,
+      "evaluations": 590,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9443734941454116,
+      "cost_usd": 1118.2951217399993,
+      "evaluations": 592,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9474326657909337,
+      "cost_usd": 1121.9176892399994,
+      "evaluations": 594,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.953408728540983,
+      "cost_usd": 1128.9943404399994,
+      "evaluations": 596,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9548631789613029,
+      "cost_usd": 1130.7166513899995,
+      "evaluations": 598,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9569628176451438,
+      "cost_usd": 1133.2029724399995,
+      "evaluations": 600,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9601908070706147,
+      "cost_usd": 1137.0254482399996,
+      "evaluations": 602,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9622426297869486,
+      "cost_usd": 1139.4551472399996,
+      "evaluations": 604,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9662108226056164,
+      "cost_usd": 1144.1541468399996,
+      "evaluations": 606,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9688843038636714,
+      "cost_usd": 1147.3199928399995,
+      "evaluations": 608,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9704594750547898,
+      "cost_usd": 1149.1852572399996,
+      "evaluations": 610,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9746993793227832,
+      "cost_usd": 1154.2060083399997,
+      "evaluations": 612,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9797061001413282,
+      "cost_usd": 1160.1347976399998,
+      "evaluations": 614,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9844433825023969,
+      "cost_usd": 1165.7445270399996,
+      "evaluations": 616,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9862686956611694,
+      "cost_usd": 1167.9060010899996,
+      "evaluations": 618,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9869659358264985,
+      "cost_usd": 1168.7316492899995,
+      "evaluations": 620,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9907270373508793,
+      "cost_usd": 1173.1854183899995,
+      "evaluations": 622,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.993261923868291,
+      "cost_usd": 1176.1871451899997,
+      "evaluations": 624,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.995691147552549,
+      "cost_usd": 1179.0637496399997,
+      "evaluations": 626,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9986300628468993,
+      "cost_usd": 1182.5439136399998,
+      "evaluations": 628,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    {
+      "cost_fraction": 0.9999999999999998,
+      "cost_usd": 1184.1661468399998,
+      "evaluations": 630,
+      "selected_arm_indices": [
+        0,
+        7,
+        10,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "event": "ege_leftover",
+      "hv_regret": 0.0,
+      "generational_distance": 0.009027502944282492,
+      "inverted_generational_distance": 0.0,
+      "precision": 0.875,
+      "recall": 1.0
+    }
+  ],
+  "acquisition_ledger": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      15
+    ],
+    [
+      0,
+      26
+    ],
+    [
+      0,
+      23
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      1,
+      26
+    ],
+    [
+      1,
+      17
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      18
+    ],
+    [
+      2,
+      22
+    ],
+    [
+      2,
+      29
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      3,
+      28
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      4,
+      17
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      25
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      23
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      6,
+      22
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      25
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      21
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      9,
+      23
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      9,
+      21
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      10,
+      25
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      11,
+      24
+    ],
+    [
+      11,
+      29
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      11,
+      18
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      7
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      12,
+      24
+    ],
+    [
+      12,
+      21
+    ],
+    [
+      12,
+      0
+    ],
+    [
+      13,
+      25
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      13,
+      27
+    ],
+    [
+      13,
+      22
+    ],
+    [
+      13,
+      20
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      14,
+      15
+    ],
+    [
+      14,
+      10
+    ],
+    [
+      14,
+      25
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      15,
+      13
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      15,
+      27
+    ],
+    [
+      15,
+      4
+    ],
+    [
+      16,
+      5
+    ],
+    [
+      16,
+      13
+    ],
+    [
+      16,
+      29
+    ],
+    [
+      16,
+      4
+    ],
+    [
+      16,
+      27
+    ],
+    [
+      16,
+      22
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      17,
+      26
+    ],
+    [
+      17,
+      3
+    ],
+    [
+      17,
+      29
+    ],
+    [
+      17,
+      8
+    ],
+    [
+      17,
+      2
+    ],
+    [
+      18,
+      20
+    ],
+    [
+      18,
+      12
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      18,
+      18
+    ],
+    [
+      18,
+      14
+    ],
+    [
+      18,
+      6
+    ],
+    [
+      19,
+      17
+    ],
+    [
+      19,
+      29
+    ],
+    [
+      19,
+      6
+    ],
+    [
+      19,
+      1
+    ],
+    [
+      19,
+      2
+    ],
+    [
+      19,
+      23
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      20,
+      6
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      20,
+      28
+    ],
+    [
+      20,
+      14
+    ],
+    [
+      18,
+      26
+    ],
+    [
+      18,
+      0
+    ],
+    [
+      18,
+      8
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      18,
+      15
+    ],
+    [
+      18,
+      5
+    ],
+    [
+      18,
+      16
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      18,
+      7
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      20
+    ],
+    [
+      0,
+      21
+    ],
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      28
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      27
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      7,
+      28
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      7,
+      29
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      19
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      9
+    ],
+    [
+      11,
+      25
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      17
+    ],
+    [
+      11,
+      26
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      21
+    ],
+    [
+      11,
+      22
+    ],
+    [
+      11,
+      2
+    ],
+    [
+      14,
+      11
+    ],
+    [
+      14,
+      2
+    ],
+    [
+      14,
+      1
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      14,
+      23
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      14,
+      22
+    ],
+    [
+      14,
+      29
+    ],
+    [
+      14,
+      6
+    ],
+    [
+      14,
+      21
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      10,
+      23
+    ],
+    [
+      10,
+      26
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      10,
+      19
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      10,
+      17
+    ],
+    [
+      10,
+      22
+    ],
+    [
+      10,
+      21
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      17,
+      19
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      17,
+      7
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      17,
+      25
+    ],
+    [
+      17,
+      27
+    ],
+    [
+      17,
+      16
+    ],
+    [
+      17,
+      23
+    ],
+    [
+      17,
+      5
+    ],
+    [
+      17,
+      14
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      22
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      27
+    ],
+    [
+      3,
+      25
+    ],
+    [
+      3,
+      20
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      3,
+      26
+    ],
+    [
+      3,
+      13
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      18
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      4,
+      26
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      23
+    ],
+    [
+      4,
+      28
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      4,
+      22
+    ],
+    [
+      4,
+      21
+    ],
+    [
+      4,
+      19
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      15,
+      6
+    ],
+    [
+      15,
+      12
+    ],
+    [
+      15,
+      24
+    ],
+    [
+      15,
+      22
+    ],
+    [
+      15,
+      18
+    ],
+    [
+      15,
+      14
+    ],
+    [
+      15,
+      23
+    ],
+    [
+      15,
+      7
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      15,
+      9
+    ],
+    [
+      16,
+      15
+    ],
+    [
+      16,
+      21
+    ],
+    [
+      16,
+      0
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      16,
+      26
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      16,
+      28
+    ],
+    [
+      16,
+      24
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      7,
+      18
+    ],
+    [
+      7,
+      26
+    ],
+    [
+      7,
+      20
+    ],
+    [
+      7,
+      27
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      23
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      7,
+      22
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      18,
+      28
+    ],
+    [
+      18,
+      29
+    ],
+    [
+      18,
+      2
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      18,
+      23
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      18,
+      27
+    ],
+    [
+      18,
+      25
+    ],
+    [
+      18,
+      3
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      18,
+      21
+    ],
+    [
+      18,
+      1
+    ],
+    [
+      0,
+      18
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      0,
+      19
+    ],
+    [
+      0,
+      14
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      22
+    ],
+    [
+      0,
+      25
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      29
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      11,
+      1
+    ],
+    [
+      11,
+      23
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      10
+    ],
+    [
+      11,
+      19
+    ],
+    [
+      11,
+      6
+    ],
+    [
+      11,
+      16
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      28
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      11,
+      27
+    ],
+    [
+      17,
+      9
+    ],
+    [
+      17,
+      28
+    ],
+    [
+      17,
+      1
+    ],
+    [
+      17,
+      20
+    ],
+    [
+      17,
+      10
+    ],
+    [
+      17,
+      24
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      17,
+      0
+    ],
+    [
+      17,
+      6
+    ],
+    [
+      17,
+      15
+    ],
+    [
+      17,
+      12
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      22
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      10,
+      20
+    ],
+    [
+      10,
+      28
+    ],
+    [
+      10,
+      24
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      10,
+      1
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      29
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      27
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      14,
+      28
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      14,
+      18
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      14,
+      3
+    ],
+    [
+      14,
+      13
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      14,
+      24
+    ],
+    [
+      14,
+      27
+    ],
+    [
+      14,
+      26
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      14,
+      19
+    ],
+    [
+      1,
+      24
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      26
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      23
+    ],
+    [
+      3,
+      21
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      19
+    ],
+    [
+      6,
+      16
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      8,
+      25
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      17
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      13,
+      5
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      15,
+      19
+    ],
+    [
+      15,
+      26
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      19,
+      16
+    ],
+    [
+      19,
+      15
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      1,
+      23
+    ],
+    [
+      1,
+      29
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      15
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      13
+    ],
+    [
+      5,
+      27
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      27
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      8,
+      20
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      12,
+      26
+    ],
+    [
+      12,
+      29
+    ],
+    [
+      13,
+      29
+    ],
+    [
+      13,
+      19
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      15,
+      29
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      7
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      19,
+      25
+    ],
+    [
+      20,
+      5
+    ],
+    [
+      20,
+      13
+    ],
+    [
+      1,
+      25
+    ],
+    [
+      1,
+      15
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      17
+    ],
+    [
+      4,
+      15
+    ],
+    [
+      4,
+      29
+    ],
+    [
+      5,
+      25
+    ],
+    [
+      5,
+      14
+    ],
+    [
+      6,
+      29
+    ],
+    [
+      6,
+      20
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      8,
+      26
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      12,
+      11
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      13,
+      23
+    ],
+    [
+      15,
+      28
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      19,
+      18
+    ],
+    [
+      19,
+      19
+    ],
+    [
+      20,
+      22
+    ],
+    [
+      20,
+      8
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      20
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      3,
+      24
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      20
+    ],
+    [
+      4,
+      24
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      8,
+      18
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      12,
+      25
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      24
+    ],
+    [
+      15,
+      17
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      19,
+      28
+    ],
+    [
+      19,
+      24
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      20,
+      29
+    ],
+    [
+      1,
+      19
+    ],
+    [
+      1,
+      20
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      3,
+      19
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      21
+    ],
+    [
+      5,
+      24
+    ],
+    [
+      6,
+      26
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      23
+    ],
+    [
+      8,
+      22
+    ],
+    [
+      9,
+      18
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      12,
+      16
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      13,
+      1
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      15,
+      21
+    ],
+    [
+      16,
+      14
+    ],
+    [
+      16,
+      11
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      1,
+      18
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      24
+    ],
+    [
+      2,
+      17
+    ],
+    [
+      3,
+      29
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      27
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      28
+    ],
+    [
+      5,
+      20
+    ],
+    [
+      6,
+      18
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      8,
+      24
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      9,
+      26
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      13,
+      28
+    ],
+    [
+      13,
+      3
+    ],
+    [
+      15,
+      20
+    ],
+    [
+      15,
+      0
+    ],
+    [
+      16,
+      6
+    ],
+    [
+      16,
+      9
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      19,
+      9
+    ],
+    [
+      20,
+      26
+    ],
+    [
+      20,
+      15
+    ],
+    [
+      1,
+      27
+    ],
+    [
+      1,
+      13
+    ],
+    [
+      2,
+      25
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      18
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      13
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      24
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      13,
+      26
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      16,
+      25
+    ],
+    [
+      19,
+      26
+    ],
+    [
+      19,
+      3
+    ],
+    [
+      20,
+      11
+    ],
+    [
+      20,
+      20
+    ],
+    [
+      1,
+      22
+    ],
+    [
+      1,
+      28
+    ],
+    [
+      2,
+      28
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      16
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      25
+    ],
+    [
+      8,
+      29
+    ],
+    [
+      8,
+      19
+    ],
+    [
+      9,
+      20
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      12,
+      13
+    ],
+    [
+      12,
+      23
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      19,
+      14
+    ],
+    [
+      19,
+      27
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      15
+    ],
+    [
+      2,
+      27
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      19
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      9,
+      29
+    ],
+    [
+      12,
+      10
+    ],
+    [
+      12,
+      17
+    ],
+    [
+      13,
+      16
+    ],
+    [
+      13,
+      14
+    ],
+    [
+      19,
+      13
+    ],
+    [
+      19,
+      0
+    ],
+    [
+      20,
+      16
+    ],
+    [
+      20,
+      19
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      19
+    ],
+    [
+      5,
+      17
+    ],
+    [
+      5,
+      26
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      9,
+      1
+    ],
+    [
+      12,
+      27
+    ],
+    [
+      12,
+      15
+    ],
+    [
+      13,
+      15
+    ],
+    [
+      13,
+      11
+    ],
+    [
+      19,
+      4
+    ],
+    [
+      19,
+      8
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      20,
+      3
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      14
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      5,
+      22
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      24
+    ],
+    [
+      8,
+      17
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      22
+    ],
+    [
+      9,
+      28
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      12,
+      5
+    ],
+    [
+      13,
+      6
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      19,
+      20
+    ],
+    [
+      19,
+      10
+    ],
+    [
+      20,
+      27
+    ],
+    [
+      20,
+      17
+    ],
+    [
+      1,
+      21
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      23
+    ],
+    [
+      5,
+      18
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      6,
+      28
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      28
+    ],
+    [
+      8,
+      27
+    ],
+    [
+      9,
+      19
+    ],
+    [
+      9,
+      27
+    ],
+    [
+      12,
+      22
+    ],
+    [
+      12,
+      28
+    ],
+    [
+      13,
+      18
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      19,
+      21
+    ],
+    [
+      19,
+      11
+    ],
+    [
+      20,
+      25
+    ],
+    [
+      20,
+      18
+    ]
+  ],
+  "details": {
+    "stop_reason": "question_budget",
+    "evaluations": 630,
+    "search_cost_usd": 1184.1661468399998,
+    "params": {
+      "method": "ege_sh",
+      "batch_size": 2,
+      "observation_budget_fraction": 1.0,
+      "cell_budget": 630,
+      "n_models": 21,
+      "n_questions": 30,
+      "algorithm_cost_reference_usd": 1.6712277999999998,
+      "evaluation_cost_reference_usd": 1.9970836333333333,
+      "bruteforce_search_cost_usd": 1184.1661468399998,
+      "reference_point": [
+        0.0,
+        0.0
+      ],
+      "objectives": [
+        "Q",
+        "D"
+      ],
+      "halt_on_identification_stop": false,
+      "complete_only": false
+    },
+    "qnehvi_audit": null
+  },
+  "elapsed_seconds": 0.19291400001384318
+}
