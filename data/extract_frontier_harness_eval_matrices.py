@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 from collections import Counter
@@ -26,6 +27,17 @@ def download_snapshot():
             raw = response.read()
     except (URLError, TimeoutError) as exc:
         raise SystemExit(f"Could not download {SOURCE_URL}: {exc}") from exc
+    return raw
+
+
+def read_snapshot(path):
+    if path is None:
+        raw = download_snapshot()
+    elif path.suffix == ".gz":
+        with gzip.open(path, "rb") as handle:
+            raw = handle.read()
+    else:
+        raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != SOURCE_SHA256:
         raise SystemExit(
@@ -39,8 +51,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT,
                         help="Directory for the generated matrices and audit files (default: %(default)s)")
-    output_dir = parser.parse_args().output_dir
-    snapshot = download_snapshot()
+    parser.add_argument("--snapshot", type=Path, help="Pinned local JSON or JSON.gz snapshot")
+    args = parser.parse_args()
+    output_dir = args.output_dir
+    snapshot = read_snapshot(args.snapshot)
     tasks, harnesses, models = (snapshot[key] for key in ("tasks", "harnesses", "models"))
     attempts = snapshot["attempts"]
     configs = [
@@ -108,42 +122,49 @@ def main():
         "complete_task_ids": [tasks[t]["name"] for t in complete_tasks],
     })
 
-    for name, selected_tasks, task_mean in (
-        ("attempts", task_ids, False),
-        ("task_mean", task_ids, True),
-        ("complete_cost_attempts", complete_tasks, False),
-    ):
-        target = output_dir / name
-        target.mkdir(exist_ok=True)
-        groups = [
-            (task, group) for task in selected_tasks
-            for group in ([tuple(range(1, attempts + 1))] if task_mean
-                          else [(attempt,) for attempt in range(1, attempts + 1)])
-        ]
-        columns = [f"question_{i}" for i in range(len(groups))]
-        write_json(target / "configs.json", configs)
-        write_json(target / "questions.json", {
-            column: {**tasks[task], "task_index": task, "attempts": group}
-            for column, (task, group) in zip(columns, groups, strict=True)
-        })
-        for metric, filename in enumerate(("accuracy_matrix.csv", "latency_matrix_seconds.csv",
-                                           "cost_matrix_usd.csv")):
-            with (target / filename).open("w", newline="", encoding="utf-8") as handle:
+    target = output_dir / "task_mean"
+    target.mkdir(exist_ok=True)
+    columns = [f"question_{task}" for task in task_ids]
+    repeats = range(1, attempts + 1)
+    write_json(target / "configs.json", configs)
+    write_json(target / "questions.json", {
+        column: {**tasks[task], "task_index": task, "attempts": list(repeats)}
+        for column, task in zip(columns, task_ids, strict=True)
+    })
+    coverage = {}
+    metrics = ("accuracy_matrix.csv", "latency_matrix_seconds.csv", "cost_matrix_usd.csv")
+    for metric, filename in enumerate(metrics):
+        histogram = Counter()
+        counts = []
+        with (target / filename).open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["model_name", *columns])
+            for i, config in enumerate(configs):
+                cells = []
+                row_counts = []
+                for task in task_ids:
+                    values = [trials[i, task, attempt][metric] for attempt in repeats]
+                    observed = [value for value in values if value is not None]
+                    cells.append(mean(observed) if observed else None)
+                    histogram[len(observed)] += 1
+                    row_counts.append(len(observed))
+                writer.writerow([config["model_name"], *cells])
+                counts.append([config["model_name"], *row_counts])
+        coverage[filename] = dict(sorted(histogram.items()))
+        if len(histogram) > 1:
+            with (target / f"{Path(filename).stem.split('_matrix')[0]}_observation_counts.csv").open(
+                "w", newline="", encoding="utf-8"
+            ) as handle:
                 writer = csv.writer(handle)
                 writer.writerow(["model_name", *columns])
-                for i, config in enumerate(configs):
-                    cells = []
-                    for task, group in groups:
-                        values = [trials[i, task, attempt][metric] for attempt in group]
-                        cells.append(None if None in values else mean(values))
-                    writer.writerow([config["model_name"], *cells])
-        write_json(target / "metadata.json", {
-            **provenance, "shape": [len(configs), len(groups)],
-            "unit": "task mean across all four attempts" if task_mean else "one scored attempt",
-            "latency": "real_seconds, end-to-end wall-clock duration",
-            "cost": "published model cost_usd per attempt; blank if any constituent value is missing",
-            "complete_cost_tasks_only": name == "complete_cost_attempts",
-        })
+                writer.writerows(counts)
+    write_json(target / "metadata.json", {
+        **provenance, "shape": [len(configs), len(task_ids)],
+        "unit": "one configuration and task, arithmetic mean of observed values per metric",
+        "attempts_per_task": attempts, "cells_by_observed_attempt_count": coverage,
+        "latency": "real_seconds, end-to-end wall-clock duration in seconds per attempt",
+        "cost": "observed model USD per attempt; blank when all attempts lack cost",
+    })
 
     print(f"Wrote FrontierHarness matrices and cost audit to {output_dir.resolve()}")
 

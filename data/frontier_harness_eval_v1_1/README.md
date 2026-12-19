@@ -1,54 +1,38 @@
-# FrontierHarness Eval v1.1 replay matrices
+# FrontierHarness Eval v1.1 task means
 
-The three frozen matrix directories and the missing-cost audit are included
-here. Each row identifies one model and harness configuration. The task set
-contains 45 Terminal-Bench 2.1 tasks and 17 Terminal-Bench 4 tasks.
-For complete per-attempt quality, USD cost and end-to-end duration, load
-`data/frontier_harness_eval_v1_1/complete_cost_attempts` with
-`experiments.combined_objective.three_objective_metrics.load_three_objective_benchmark`.
+The frozen matrix in `task_mean/` covers 110 model–harness pairings and 62
+tasks. Five models ran with 22 configurations of 18 harnesses on 45
+Terminal-Bench 2.1 and 17 Terminal-Bench 4 tasks, four attempts per cell.
 
-Run this command from the repository root with Python 3.12 or later. The
-extractor uses the Python standard library.
+| Matrix | Per-task statistic | Number of cells by available attempts |
+|---|---|---|
+| `accuracy_matrix.csv` | Mean verifier score | 6,820 with four |
+| `latency_matrix_seconds.csv` | Mean end-to-end wall-clock seconds | 6,820 with four |
+| `cost_matrix_usd.csv` | Mean model USD per priced attempt | 6,617 with four, 198 with three, five with two |
 
-```sh
-python data/extract_frontier_harness_eval_matrices.py
-```
+A metric uses every numeric observation in its own cell, including zeros.
+An empty observation set produces a blank. All three matrices have a numeric
+mean in every cell. Model costs exclude sandbox charges. The 203 partially
+priced cells have an observed deployment-cost mean and an unknown total
+historical cost for acquiring all four scores. The missing-cost audit identifies
+all 208 unpriced attempts. `cost_observation_counts.csv` records the cost
+denominator for each cell. The published scoring rule turns 196 flagged
+passes into failures. Timeouts in this snapshot score zero.
 
-The extractor downloads the [official live API](https://frontierharness.org/api/live)
-response and verifies its SHA-256 before writing output. The pinned response
-has version `1xhh2cu` and SHA-256
+[`configs.json`](task_mean/configs.json) maps rows to harness and model IDs.
+[`questions.json`](task_mean/questions.json) maps columns to shared task IDs.
+The three-objective matrix loader accepts `data/frontier_harness_eval_v1_1/task_mean`.
+Its cost field is the observed mean per run; full four-attempt acquisition
+costs require separate accounting.
+
+## Regeneration
+
+Run `python data/extract_frontier_harness_eval_matrices.py` from the repository
+root to write the task means and audit under `experiments/data/frontier_harness_eval_v1_1/`.
+Pass `--output-dir PATH` to set the destination and `--snapshot PATH` to read
+a local JSON or gzipped JSON snapshot. The extractor verifies version
+`1xhh2cu`'s SHA-256 against
 `03465cdb1b8cdeeee334e2b5be337b34112c432ff4cc068f44dc396c63b37ad8`.
-It contains 27,280 scored attempts across 5 models and 22 configurations of
-18 harnesses, with 62 tasks and 4 attempts per task and combination. A changed
-API response causes the command to stop at the checksum check.
 
-The default output is `experiments/data/frontier_harness_eval_v1_1/`, which
-Git ignores. Use `--output-dir PATH` to choose another directory. The extractor
-reads the source response in memory and writes the matrices and cost audit.
-
-| Output directory | Shape | Observation unit |
-| --- | ---: | --- |
-| `attempts/` | 110 × 248 | One task and attempt |
-| `task_mean/` | 110 × 62 | One task, averaged over four attempts |
-| `complete_cost_attempts/` | 110 × 76 | One task and attempt for the 19 tasks with complete model costs |
-
-Rows identify harness configuration and model pairs. Columns identify scored
-observations. Each directory includes `configs.json` and `questions.json` to
-map the matrix labels to published configuration, task and attempt identifiers.
-
-- `accuracy_matrix.csv` contains verifier scores. The upstream
-  [scoring code](https://frontierharness.org/js/live.js) counts flagged passes
-  and timeouts as failures. In the pinned response, this changes 196 flagged
-  passes to failures.
-- `latency_matrix_seconds.csv` uses `real_seconds`, the end-to-end duration
-  of each attempt in seconds.
-- `cost_matrix_usd.csv` uses the published model cost in USD per attempt.
-  Sandbox charges are separate. Unknown costs are blank. A task-mean cost
-  is blank if any of its four attempts has unknown cost.
-
-The cost audit identifies 208 attempts with unknown model costs. For a replay
-that requires a cost for every observation, use `complete_cost_attempts/`.
-This subset keeps all 110 combinations across 19 tasks and charges each
-revealed attempt once. Revealing one cell of `task_mean/` instead exposes four
-attempts and costs four times its per-attempt mean. For held-out evaluation,
-split by task ID so the four attempts for a task stay on the same side.
+[Official evaluation data](https://frontierharness.org/api/live) ·
+[Scoring code](https://frontierharness.org/js/live.js)
