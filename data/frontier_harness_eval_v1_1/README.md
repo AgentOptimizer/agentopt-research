@@ -1,5 +1,12 @@
 # FrontierHarness Eval v1.1 replay matrices
 
+The three frozen matrix directories and the missing-cost audit are included
+here. Each row identifies one model and harness configuration. The task set
+contains 45 Terminal-Bench 2.1 tasks and 17 Terminal-Bench 4 tasks.
+For complete per-attempt quality, USD cost and end-to-end duration, load
+`data/frontier_harness_eval_v1_1/complete_cost_attempts` with
+`experiments.combined_objective.three_objective_metrics.load_three_objective_benchmark`.
+
 Run this command from the repository root with Python 3.12 or later. The
 extractor uses the Python standard library.
 
