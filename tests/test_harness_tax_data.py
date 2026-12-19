@@ -154,9 +154,27 @@ def test_task_mean_joins_replicate_ids_and_separates_deployment_and_acquisition(
     assert sum(s.cost for arm in engine.values() for s in arm.values()) == pytest.approx(4.8)
     with (tmp_path / "task_records.csv").open() as handle:
         first = next(csv.DictReader(handle))
-    assert json.loads(first["replicate_scores"]) == [1, 0, 1]
+    assert int(first["replicate_count"]) == 3
     assert [name.rsplit("r", 1)[-1] for name in json.loads(first["attempt_ids"])] == ["1", "2", "3"]
     assert not (tmp_path / "latency_matrix_seconds.csv").exists()
+
+
+def test_reported_cost_mean_uses_available_values_and_preserves_zero(tmp_path):
+    rows = population()
+    for row in rows[:5]:
+        row["reported_cost_usd"] = None
+        row["cost_status"] = "unavailable"
+    rows[5]["reported_cost_usd"] = 0.0
+    rows[6]["reported_cost_usd"] = None
+    rows[6]["cost_status"] = "unavailable"
+    export_task_mean_view(tmp_path, rows, {})
+    with (tmp_path / "reported_cost_matrix_usd.csv").open() as handle:
+        matrix = list(csv.reader(handle))
+    assert matrix[1][1:] == ["", "0.0"]
+    assert float(matrix[2][1]) == pytest.approx((.22 + .33) / 2)
+    with (tmp_path / "task_records.csv").open() as handle:
+        counts = [int(row["reported_cost_observations"]) for row in csv.DictReader(handle)]
+    assert counts[:3] == [0, 1, 2]
 
 
 def test_task_means_reject_missing_replicate_even_when_reduced_grid_is_complete(tmp_path):

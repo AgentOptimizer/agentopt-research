@@ -17,12 +17,17 @@ from experiments.combined_objective.offline_radial_gittins import load_scope, si
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data/harness_tax/swe_bench_lite")
+    parser.add_argument("--data", type=Path, help="Explicit legacy attempt-level dataset; defaults to the task-mean pilot")
     parser.add_argument("--outdir", type=Path, default=ROOT / "experiments/combined_objective/results/harness_tax_pilot")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--budget-fraction", type=float, default=.30,
                         help="Configuration-observation fraction, not a hard USD fraction")
     args = parser.parse_args()
+    if args.data is None:
+        from experiments.combined_objective.run_harness_tax_task_mean_pilot import main as run_task_mean
+        run_task_mean(["--seed", str(args.seed), "--outdir", str(args.outdir),
+                       "--budget-fraction", str(args.budget_fraction)])
+        return
     args.outdir.mkdir(parents=True, exist_ok=True)
     metadata = json.loads((args.data / "metadata.json").read_text(encoding="utf-8"))
     if metadata["column_unit"] != "task_id and replicate; three replicates do not constitute three distinct tasks":

@@ -66,16 +66,10 @@ with:
 
 ## HarnessTax model-harness matrices
 
-[`data/harness_tax/`](harness_tax/README.md) contains the pinned SWE-bench Lite
-v14 selected population: 21 model-harness configurations x 90 task-replicate
-observations, covering 30 tasks with three attempts each. It preserves binary
-success, standardized USD costs, the four source token categories, and
-provider-reported cost quality flags. The task-mean view provides **21 x 30**
-matrices of three-run average scores and deployment costs, with a separate matrix
-of three-run acquisition-cost sums. Its G0 runner uses two-question batches and
-accounts for all three historical evaluations per observed task. The existing
-`load_scope` matrix loader can read both quality/cost views; no common latency
-matrix is available.
+[`data/harness_tax/`](harness_tax/README.md) contains 21 model–harness
+pairings and 30 SWE-bench Lite tasks. Each metric uses the available values
+among three selected runs per cell. The task-mean runner charges the sum of
+the three standardized run costs when it reveals a mean score.
 
 ```bash
 python data/extract_harness_tax_matrices.py --download

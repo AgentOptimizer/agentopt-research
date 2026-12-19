@@ -217,7 +217,8 @@ def validate_rows(rows: list[dict[str, Any]], *, expected_shape: tuple[int, int,
 
 
 def dump(path: Path, value: Any) -> None:
-    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
 
 
 def write_csv(path: Path, header: list[str], rows) -> None:
@@ -300,8 +301,13 @@ def export_task_mean_view(directory: Path, rows: list[dict[str, Any]], provenanc
     for row in rows:
         groups[row["cell_id"], row["task_id"]].append(row)
     scores, mean_costs, acquisition_costs, records = [], [], [], []
+    auxiliary_fields = {name: field for name, field in MATRIX_FIELDS.items()
+                        if field not in ("resolved", "standardized_cost_usd", "cost_status")}
+    auxiliary = {field: [] for field in auxiliary_fields.values()}
     for config in configs:
         config_scores, config_means, config_sums = [], [], []
+        for matrix in auxiliary.values():
+            matrix.append([config["model_name"]])
         for task in tasks:
             group = sorted(groups[config["cell_id"], task], key=lambda row: row["replicate"])
             if tuple(row["replicate"] for row in group) != REPLICATES:
@@ -311,13 +317,15 @@ def export_task_mean_view(directory: Path, rows: list[dict[str, Any]], provenanc
             config_scores.append(score)
             config_means.append(cost / len(REPLICATES))
             config_sums.append(cost)
+            for field, matrix in auxiliary.items():
+                observed = [r[field] for r in group if r[field] is not None]
+                matrix[-1].append(math.fsum(observed) / len(observed) if observed else None)
             records.append([
-                config["model_name"], task, len(REPLICATES), score, cost / len(REPLICATES), cost,
+                config["model_name"], task, len(group),
                 json.dumps([row["attempt_id"] for row in group]),
                 json.dumps([row["observation_id"] for row in group]),
-                json.dumps([int(row["resolved"]) for row in group]),
-                json.dumps([row["standardized_cost_usd"] for row in group]),
-                sum(row["cost_status"] != "complete" for row in group),
+                sum(row["reported_cost_usd"] is not None for row in group),
+                sum(row["cost_status"] == "lower_bound" for row in group),
             ])
         scores.append([config["model_name"], *config_scores])
         mean_costs.append([config["model_name"], *config_means])
@@ -327,11 +335,11 @@ def export_task_mean_view(directory: Path, rows: list[dict[str, Any]], provenanc
     write_csv(directory / "accuracy_matrix.csv", header, scores)
     write_csv(directory / "cost_matrix_usd.csv", header, mean_costs)
     write_csv(directory / "acquisition_cost_matrix_usd.csv", header, acquisition_costs)
+    for filename, field in auxiliary_fields.items():
+        write_csv(directory / filename, header, auxiliary[field])
     write_csv(directory / "task_records.csv", [
-        "model_name", "task_id", "replicate_count", "mean_resolved",
-        "mean_standardized_cost_usd_per_attempt", "sum_standardized_cost_usd",
-        "attempt_ids", "observation_ids", "replicate_scores", "replicate_costs_usd",
-        "noncomplete_reported_cost_attempts",
+        "model_name", "task_id", "replicate_count", "attempt_ids", "observation_ids",
+        "reported_cost_observations", "lower_bound_reported_cost_attempts",
     ], records)
     dump(directory / "configs.json", configs)
     dump(directory / "questions.json", [
@@ -360,7 +368,7 @@ def export_task_mean_view(directory: Path, rows: list[dict[str, Any]], provenanc
 
 def extract(source: Path, output: Path, *, download: bool = False) -> dict[str, Any]:
     rows, manifest, publication = prepare_source(source, download)
-    configs, columns = validate_rows(rows)
+    configs, _ = validate_rows(rows)
     provenance = {"repo_id": REPO, "revision": REVISION, "license": "CC-BY-4.0 with upstream task/code terms",
                   "index_sha256": INDEX_SHA256, "release_manifest_sha256": MANIFEST_SHA256,
                   "publication_record_sha256": manifest["publication_record_sha256"],
@@ -368,8 +376,6 @@ def extract(source: Path, output: Path, *, download: bool = False) -> dict[str, 
                   "source_repository_revision": manifest["source_repository_revision"],
                   "standardized_pricing": publication["cost"]}
     views = {}
-    metadata = export_view(output / "swe_bench_lite", rows, configs, columns, provenance)
-    views["swe_bench_lite"] = {key: metadata[key] for key in ("shape", "cell_count", "independent_task_count", "resolved_count", "reported_cost_status_counts")}
     task_metadata = export_task_mean_view(output / "swe_bench_lite_task_mean", rows, provenance)
     views["swe_bench_lite_task_mean"] = {
         key: task_metadata[key] for key in

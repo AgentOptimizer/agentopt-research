@@ -69,7 +69,7 @@ def deployment_cost_view(engine_run: dict) -> dict:
     return run
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/harness_tax/swe_bench_lite_task_mean")
     parser.add_argument("--outdir", type=Path, default=ROOT / "experiments/combined_objective/results/harness_tax_task_mean_pilot")
@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--budget-fraction", type=float, default=.30,
                         help="Fraction of configuration-task cells, not a hard USD fraction")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.batch_size < 2:
         parser.error("Use batch size >= 2 to retain within-arm warm-start variance estimation")
     args.outdir.mkdir(parents=True, exist_ok=True)
