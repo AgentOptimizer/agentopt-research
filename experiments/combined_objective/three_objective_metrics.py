@@ -20,6 +20,7 @@ from experiments.single_objective.offline_selector_sim import LookupTable, Sampl
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS = {name: ROOT / "data" / name for name in ("mathqa", "hotpotqa")}
+BENCHMARKS["ale_cli"] = ROOT / "data" / "finding_the_right_fit" / "ale_cli"
 MATRIX_FILENAMES = (
     "accuracy_matrix.csv",
     "cost_matrix_usd.csv",

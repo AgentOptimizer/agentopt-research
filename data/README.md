@@ -1,5 +1,9 @@
 # Extracted response matrices
 
+[Finding the Right Fit](finding_the_right_fit/README.md) provides paired model
+and harness results on ALE-CLI, Terminal-Bench 4 and TUA-Bench, including
+per-task reward, agent-model cost in USD and agent time in seconds.
+
 Each HotpotQA and MathQA directory contains six separate matrices:
 
 - `accuracy_matrix.csv`: benchmark score for each cell;
