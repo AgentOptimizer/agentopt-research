@@ -1,5 +1,29 @@
 # Extracted response matrices
 
+## Model–harness response matrices
+
+Each row identifies a model and harness pairing, and each column identifies
+a task. Repeated runs are averaged separately for each metric using available
+numeric observations, including zero. A blank denotes a missing measurement.
+Finding the Right Fit publishes one final scored run per pairing and task.
+
+| Dataset | Pairings × tasks | Missing scores | Missing USD costs | Missing durations |
+|---|---:|---:|---:|---:|
+| [HarnessTax SWE-bench Lite v14](harness_tax/README.md) | 21 × 30 | 0 | 0 | Unavailable |
+| [FrontierHarness Eval v1.1](frontier_harness_eval_v1_1/README.md) | 110 × 62 | 0 | 0 | 0 |
+| [Finding · ALE-CLI](finding_the_right_fit/ale_cli) | 22 × 99 | 0 | 0 | 0 |
+| [Finding · Terminal-Bench 4](finding_the_right_fit/terminal_bench_4) | 22 × 63 | 0 | 1 | 18 |
+| [Finding · TUA-Bench](finding_the_right_fit/tua_bench) | 22 × 120 | 0 | 117 | 10 |
+
+USD coverage refers to the per-run deployment cost. HarnessTax also records
+the total cost of the three runs that reveal each task mean. FrontierHarness
+has 203 cells with two or three priced attempts out of four. Their observed
+mean deployment cost is available, but their total four-attempt cost is unknown.
+Each release documents its scoring rules, cost basis, and regeneration command.
+[Finding the Right Fit source and data terms](finding_the_right_fit/README.md)
+
+## HotpotQA and MathQA matrices
+
 Each HotpotQA and MathQA directory contains six separate matrices:
 
 - `accuracy_matrix.csv`: benchmark score for each cell;

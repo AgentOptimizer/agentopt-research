@@ -85,6 +85,9 @@ interchangeable across acquisition settings.
 | HotpotQA | [`data/hotpotqa/`](data/hotpotqa/) | 100 × 200 (10 planners × 10 solvers) |
 | MathQA | [`data/mathqa/`](data/mathqa/) | 100 × 200 (10 answer models × 10 critics) |
 | Six SCOPE benchmarks | [`data/scope/`](data/scope/) | Varies by benchmark |
+| HarnessTax SWE-bench Lite v14 | [Task means](data/harness_tax/README.md) | 21 × 30 |
+| FrontierHarness Eval v1.1 | [Task means](data/frontier_harness_eval_v1_1/README.md) | 110 × 62 |
+| Finding the Right Fit | [ALE-CLI, Terminal-Bench 4, TUA-Bench](data/finding_the_right_fit/README.md) | 22 × 99, 22 × 63, 22 × 120, respectively |
 
 Each QA directory contains six complete per-question CSV matrices: accuracy,
 USD cost, cumulative server latency in seconds, input tokens, output tokens,
