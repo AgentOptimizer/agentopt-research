@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 from collections import Counter
 from pathlib import Path
 from statistics import mean
@@ -131,39 +132,37 @@ def main():
         column: {**tasks[task], "task_index": task, "attempts": list(repeats)}
         for column, task in zip(columns, task_ids, strict=True)
     })
-    coverage = {}
     metrics = ("accuracy_matrix.csv", "latency_matrix_seconds.csv", "cost_matrix_usd.csv")
-    for metric, filename in enumerate(metrics):
-        histogram = Counter()
-        counts = []
-        with (target / filename).open("w", newline="", encoding="utf-8") as handle:
+    # One set of attempts per cell supplies every objective and its search charge.
+    rows = {name: [] for name in (*metrics, "cost_observation_counts.csv")}
+    histogram = Counter()
+    for i, config in enumerate(configs):
+        for matrix_rows in rows.values():
+            matrix_rows.append([config["model_name"]])
+        for task in task_ids:
+            samples = [trials[i, task, rep] for rep in repeats]
+            complete = [sample for sample in samples
+                        if all(value is not None and math.isfinite(value) for value in sample)]
+            histogram[len(complete)] += 1
+            rows["cost_observation_counts.csv"][-1].append(len(complete))
+            for metric, name in enumerate(metrics):
+                rows[name][-1].append(mean(sample[metric] for sample in complete) if complete else None)
+
+    for name, matrix_rows in rows.items():
+        with (target / name).open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)
             writer.writerow(["model_name", *columns])
-            for i, config in enumerate(configs):
-                cells = []
-                row_counts = []
-                for task in task_ids:
-                    values = [trials[i, task, attempt][metric] for attempt in repeats]
-                    observed = [value for value in values if value is not None]
-                    cells.append(mean(observed) if observed else None)
-                    histogram[len(observed)] += 1
-                    row_counts.append(len(observed))
-                writer.writerow([config["model_name"], *cells])
-                counts.append([config["model_name"], *row_counts])
-        coverage[filename] = dict(sorted(histogram.items()))
-        if len(histogram) > 1:
-            with (target / f"{Path(filename).stem.split('_matrix')[0]}_observation_counts.csv").open(
-                "w", newline="", encoding="utf-8"
-            ) as handle:
-                writer = csv.writer(handle)
-                writer.writerow(["model_name", *columns])
-                writer.writerows(counts)
+            writer.writerows(matrix_rows)
+    coverage = dict(sorted(histogram.items()))
     write_json(target / "metadata.json", {
         **provenance, "shape": [len(configs), len(task_ids)],
-        "unit": "one configuration and task, arithmetic mean of observed values per metric",
-        "attempts_per_task": attempts, "cells_by_observed_attempt_count": coverage,
-        "latency": "real_seconds, end-to-end wall-clock duration in seconds per attempt",
-        "cost": "observed model USD per attempt; blank when all attempts lack cost",
+        "unit": "one configuration and task, means over attempts with valid score, time and cost together",
+        "attempts_per_task": attempts, "cells_by_observed_attempt_count": {name: coverage for name in metrics},
+        "retained_attempts": sum(count * n_cells for count, n_cells in histogram.items()),
+        "shared_denominator": "cost_observation_counts.csv",
+        "latency": "real_seconds, mean end-to-end wall-clock duration in seconds per retained attempt",
+        "cost": "mean model USD per retained attempt",
+        "acquisition_cost": "cost_matrix_usd.csv multiplied cellwise by cost_observation_counts.csv",
     })
 
     print(f"Wrote FrontierHarness matrices and cost audit to {output_dir.resolve()}")

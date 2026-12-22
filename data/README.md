@@ -17,8 +17,8 @@ Finding the Right Fit publishes one final scored run per pairing and task.
 
 USD coverage refers to the per-run deployment cost. HarnessTax also records
 the total cost of the three runs that reveal each task mean. FrontierHarness
-has 203 cells with two or three priced attempts out of four. Their observed
-mean deployment cost is available, but their total four-attempt cost is unknown.
+averages quality, duration and deployment cost over the same complete attempts
+in each cell. Multiply mean USD by the shared attempt count for its acquisition charge.
 Each release documents its scoring rules, cost basis, and regeneration command.
 [Finding the Right Fit source and data terms](finding_the_right_fit/README.md)
 
