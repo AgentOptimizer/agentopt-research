@@ -47,6 +47,8 @@ from experiments.combined_objective.offline_radial_gittins import (  # noqa: E40
 
 
 DATASETS = {
+    "tua_bench": ("scope", "data/finding_the_right_fit/tua_bench"),
+    "terminal_bench_4": ("scope", "data/finding_the_right_fit/terminal_bench_4"),
     "hotpotqa": ("scope", "data/hotpotqa"),
     "mathqa": ("scope", "data/mathqa"),
     "restaurant_test": ("scope", "data/scope/restaurant_test"),
@@ -176,6 +178,8 @@ def _input_files(kind: str, path: Path) -> list[Path]:
         path / name
         for name in ("accuracy_matrix.csv", "cost_matrix_usd.csv", "metadata.json")
     ]
+    if (path / "objective_filters.json").is_file():
+        files.extend([path / "objective_filters.json", path / "questions.json"])
     files.extend(
         candidate
         for candidate in (

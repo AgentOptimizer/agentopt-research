@@ -31,3 +31,29 @@ The matrices adapt Yixuan Li et al.'s final-run table under CC BY-NC 4.0 for
 research and evaluation. The release specifies restrictions on training,
 fine-tuning, distillation and exposure to evaluated agents.
 [Source table and dataset terms](https://huggingface.co/datasets/yixuanli97/finding-the-right-fit/tree/92ffbd7daf5ce7bc4b1e996e962a46ca52876820)
+
+## Objective-specific replay
+
+The two benchmarks below use `objective_filters.json` in their respective
+directories. Each profile lists excluded configuration names and original task
+IDs. Both loaders apply the profile in memory and preserve the CSV order and
+question IDs. Each retained cell has a measured value for every requested
+objective. The result records hashes of the filter, task mapping and input matrices.
+
+| Benchmark | Quality and USD cost | Quality, USD cost and agent time |
+|---|---:|---:|
+| [TUA-Bench](tua_bench/objective_filters.json) | 21 configurations x 120 tasks | 20 x 118 |
+| [Terminal-Bench 4](terminal_bench_4/objective_filters.json) | 22 x 62 | 22 x 55 |
+
+TUA-Bench keeps all 120 tasks for quality and cost. Terminal-Bench 4 keeps all
+22 configurations in both profiles. Use the same profile for every method in
+a comparison. Compute the exhaustive cost and ground-truth Pareto set on the
+profile actually used for that experiment.
+
+From the repository root, reproduce the four offline checks with seed 42 and
+a cap of 30% of the available configuration-task observations:
+
+```sh
+python -m experiments.combined_objective.run_two_direction_ablation --benchmarks tua_bench terminal_bench_4 --seed 42 --observation-budget-fraction 0.30 --outdir experiments/combined_objective/results/finding_filters_seed42/two --skip-combined-export
+python -m experiments.combined_objective.run_three_objective_gittins --benchmarks tua_bench terminal_bench_4 --seed 42 --observation-budget-fraction 0.30 --outdir experiments/combined_objective/results/finding_filters_seed42/three --skip-export
+```

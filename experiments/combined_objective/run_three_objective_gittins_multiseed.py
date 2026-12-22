@@ -37,7 +37,7 @@ from experiments.combined_objective.run_three_objective_gittins import (
     source_hashes,
     summarize,
 )
-from experiments.combined_objective.three_objective_metrics import enrich_run, load_three_objective_benchmark
+from experiments.combined_objective.three_objective_metrics import BENCHMARKS, enrich_run, load_three_objective_benchmark
 
 DEFAULT_OUTDIR = ROOT / "experiments/combined_objective/results/three_objective_full_benchmark_20seed"
 DEFAULT_AXES_OUTDIR = ROOT / "experiments/combined_objective/results/three_objective_full_benchmark_axes_20seed"
@@ -243,7 +243,7 @@ def _worker(arguments: tuple[str, int, str, str, str, str]) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmarks", nargs="+", choices=("mathqa", "hotpotqa"), default=["mathqa", "hotpotqa"])
+    parser.add_argument("--benchmarks", nargs="+", choices=tuple(BENCHMARKS), default=["mathqa", "hotpotqa"])
     parser.add_argument("--seeds", nargs="+", type=int, default=list(range(42, 62)))
     parser.add_argument("--workers", type=int, default=2,
                         help="Default 2 for the 8 GB host; compact saving does not shrink the live engine state")

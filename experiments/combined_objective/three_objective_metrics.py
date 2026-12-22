@@ -15,11 +15,12 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
-from experiments.single_objective.offline_selector_sim import LookupTable, SampleResult
+from experiments.single_objective.offline_selector_sim import LookupTable, SampleResult, objective_filter_indices
 
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARKS = {name: ROOT / "data" / name for name in ("mathqa", "hotpotqa")}
+BENCHMARKS.update({name: ROOT / "data/finding_the_right_fit" / name for name in ("tua_bench", "terminal_bench_4")})
 MATRIX_FILENAMES = (
     "accuracy_matrix.csv",
     "cost_matrix_usd.csv",
@@ -35,6 +36,8 @@ def benchmark_input_hashes(benchmark_or_path: str | Path) -> dict[str, str]:
     """Fingerprint every loaded matrix, including latency, and its metadata."""
     directory = _benchmark_directory(benchmark_or_path)
     files = [directory / name for name in MATRIX_FILENAMES]
+    if (directory / "objective_filters.json").is_file():
+        files.extend([directory / "objective_filters.json", directory / "questions.json"])
     for name in ("metadata.json", "server_latency_manifest.json"):
         metadata = directory / name
         if metadata.is_file():
@@ -49,7 +52,7 @@ def benchmark_input_hashes(benchmark_or_path: str | Path) -> dict[str, str]:
     return hashes
 
 
-def _read_matrix(path: Path) -> tuple[list[str], list[str], list[int], np.ndarray]:
+def _read_matrix(path: Path, *, allow_blanks: bool = False) -> tuple[list[str], list[str], list[int], np.ndarray]:
     if not path.is_file():
         raise ValueError(f"missing three-objective matrix: {path}")
     with path.open(newline="", encoding="utf-8") as handle:
@@ -77,13 +80,13 @@ def _read_matrix(path: Path) -> tuple[list[str], list[str], list[int], np.ndarra
             model = row[0]
             if not model.strip() or model in seen:
                 raise ValueError(f"missing or duplicate model_name at {path}:{line}")
-            if any(not value.strip() for value in row[1:]):
+            if not allow_blanks and any(not value.strip() for value in row[1:]):
                 raise ValueError(f"missing cell at {path}:{line}; three-objective matrices must be complete")
             try:
-                parsed = [float(value) for value in row[1:]]
+                parsed = [float(value) if value.strip() else math.nan for value in row[1:]]
             except ValueError as error:
                 raise ValueError(f"non-numeric value at {path}:{line}") from error
-            if not all(math.isfinite(value) for value in parsed):
+            if not all(math.isfinite(value) for value, raw in zip(parsed, row[1:]) if raw.strip()):
                 raise ValueError(f"non-finite value at {path}:{line}")
             seen.add(model)
             models.append(model)
@@ -103,7 +106,8 @@ def load_three_objective_benchmark(
     fail explicitly; there is no zero-latency fallback or silent intersection.
     """
     directory = _benchmark_directory(benchmark_or_path)
-    matrices = [_read_matrix(directory / name) for name in MATRIX_FILENAMES]
+    filtered = (directory / "objective_filters.json").is_file()
+    matrices = [_read_matrix(directory / name, allow_blanks=filtered) for name in MATRIX_FILENAMES]
     models, columns, questions, accuracy = matrices[0]
     for name, (other_models, other_columns, _, _) in zip(MATRIX_FILENAMES[1:], matrices[1:]):
         if other_models != models:
@@ -112,6 +116,14 @@ def load_three_objective_benchmark(
             raise ValueError(f"accuracy and {name} matrices have different questions (column labels or order)")
     cost = matrices[1][3]
     latency = matrices[2][3]
+    if filtered:
+        rows, cols = objective_filter_indices(directory, "quality_cost_latency", models, questions)
+        indices = np.ix_(rows, cols)
+        accuracy, cost, latency = (matrix[indices] for matrix in (accuracy, cost, latency))
+        models = [models[i] for i in rows]
+        questions = [questions[i] for i in cols]
+        if any(np.isnan(matrix).any() for matrix in (accuracy, cost, latency)):
+            raise ValueError(f"{directory}: missing cells in the selected three-objective view")
     if np.any((accuracy < 0.0) | (accuracy > 1.0)):
         raise ValueError("accuracy outside [0, 1]")
     if np.any(cost < 0.0):

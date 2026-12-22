@@ -176,6 +176,25 @@ def load_pickle(path: str) -> Tuple[List[str], List[int], LookupTable]:
     return models, datapoints, table
 
 
+def objective_filter_indices(directory: Path, profile: str, models: list[str], questions: list[int]):
+    """Resolve the frozen dataset rule against original row names and task IDs."""
+    rules = json.loads((directory / "objective_filters.json").read_text(encoding="utf-8"))
+    rule = rules[profile]
+    mapping = json.loads((directory / "questions.json").read_text(encoding="utf-8"))
+    tasks = [mapping[f"question_{q}"]["task_id"] for q in questions]
+    excluded_models = set(rule["exclude_model_names"])
+    excluded_tasks = set(rule["exclude_task_ids"])
+    if len(set(tasks)) != len(tasks) or not excluded_tasks.issubset(tasks):
+        raise ValueError(f"{directory}: unknown excluded task or duplicate task ID")
+    if not excluded_models.issubset(models):
+        raise ValueError(f"{directory}: unknown excluded model")
+    rows = [i for i, model in enumerate(models) if model not in excluded_models]
+    columns = [i for i, task in enumerate(tasks) if task not in excluded_tasks]
+    if [len(rows), len(columns)] != rule["expected_shape"]:
+        raise ValueError(f"{directory}: unexpected shape for {profile}")
+    return rows, columns
+
+
 def load_scope(path: str) -> Tuple[List[str], List[int], LookupTable]:
     """Load a SCOPE benchmark directory from paired accuracy/cost matrices.
 
@@ -257,12 +276,20 @@ def load_scope(path: str) -> Tuple[List[str], List[int], LookupTable]:
     if cost_datapoints != datapoints:
         raise ValueError("SCOPE accuracy and cost matrices have different questions")
 
+    columns = range(len(datapoints))
+    filtered = (scope_dir / "objective_filters.json").is_file()
+    if filtered:
+        rows, columns = objective_filter_indices(scope_dir, "quality_cost", models, datapoints)
+        models = [models[i] for i in rows]
+    datapoints = [datapoints[i] for i in columns]
     table: LookupTable = {}
     for model_name in models:
         table[model_name] = {}
-        for column, question_id in enumerate(datapoints):
+        for column, question_id in zip(columns, datapoints):
             score = accuracies[model_name][column]
             cost = costs[model_name][column]
+            if filtered and (score is None or cost is None):
+                raise ValueError(f"Missing quality or cost for {model_name}, question {question_id}")
             if (score is None) != (cost is None):
                 raise ValueError(
                     "SCOPE accuracy and cost matrices have different missing cells"

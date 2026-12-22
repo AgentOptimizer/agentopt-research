@@ -23,6 +23,7 @@ from experiments.combined_objective.offline_three_objective_gittins import (
     simulate_three_objective_gittins,
 )
 from experiments.combined_objective.three_objective_metrics import (
+    BENCHMARKS,
     enrich_run,
     load_three_objective_benchmark,
 )
@@ -234,7 +235,7 @@ def export_results(payloads: list[dict], output: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmarks", nargs="+", choices=("mathqa", "hotpotqa"), default=["mathqa", "hotpotqa"])
+    parser.add_argument("--benchmarks", nargs="+", choices=tuple(BENCHMARKS), default=["mathqa", "hotpotqa"])
     parser.add_argument("--acquisition-target", choices=ACQUISITION_TARGETS, default="finite_benchmark_mean")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
