@@ -10,6 +10,7 @@ Finding the Right Fit publishes one final scored run per pairing and task.
 | Dataset | Pairings × tasks | Missing scores | Missing USD costs | Missing durations |
 |---|---:|---:|---:|---:|
 | [HarnessTax SWE-bench Lite v14](harness_tax/README.md) | 21 × 30 | 0 | 0 | Unavailable |
+| [HarnessTax Terminal-Bench 2.0](harness_tax/README.md#terminal-bench-20) | 24 × 30 | 0 | 0 | Unavailable in the run table |
 | [FrontierHarness Eval v1.1](frontier_harness_eval_v1_1/README.md) | 110 × 62 | 0 | 0 | 0 |
 | [Finding · ALE-CLI](finding_the_right_fit/ale_cli) | 22 × 99 | 0 | 0 | 0 |
 | [Finding · Terminal-Bench 4](finding_the_right_fit/terminal_bench_4) | 22 × 63 | 0 | 1 | 18 |
