@@ -4,26 +4,31 @@ The frozen matrix in `task_mean/` covers 110 model–harness pairings and 62
 tasks. Five models ran with 22 configurations of 18 harnesses on 45
 Terminal-Bench 2.1 and 17 Terminal-Bench 4 tasks, four attempts per cell.
 
-| Matrix | Per-task statistic | Number of cells by available attempts |
-|---|---|---|
-| `accuracy_matrix.csv` | Mean verifier score | 6,820 with four |
-| `latency_matrix_seconds.csv` | Mean end-to-end wall-clock seconds | 6,820 with four |
-| `cost_matrix_usd.csv` | Mean model USD per priced attempt | 6,617 with four, 198 with three, five with two |
+A run contributes to a cell only when its verifier score, wall-clock time and
+model cost are all available. Each of the three matrices averages the same
+runs in that cell, including valid zeros. All 6,820 cells have at least two
+complete runs. Of the 27,280 source runs, 27,072 contribute and 208 have no
+model cost. The source audit lists those 208 runs in `missing_cost_trials.csv`.
 
-A metric uses every numeric observation in its own cell, including zeros.
-An empty observation set produces a blank. All three matrices have a numeric
-mean in every cell. Model costs exclude sandbox charges. The 203 partially
-priced cells have an observed deployment-cost mean and an unknown total
-historical cost for acquiring all four scores. The missing-cost audit identifies
-all 208 unpriced attempts. `cost_observation_counts.csv` records the cost
-denominator for each cell. The published scoring rule turns 196 flagged
-passes into failures. Timeouts in this snapshot score zero.
+| Complete runs used for all three means | Configuration-task cells |
+|---:|---:|
+| 4 | 6,617 |
+| 3 | 198 |
+| 2 | 5 |
 
-[`configs.json`](task_mean/configs.json) maps rows to harness and model IDs.
-[`questions.json`](task_mean/questions.json) maps columns to shared task IDs.
-The three-objective matrix loader accepts `data/frontier_harness_eval_v1_1/task_mean`.
-Its cost field is the observed mean per run; full four-attempt acquisition
-costs require separate accounting.
+`accuracy_matrix.csv` contains the mean official verifier score,
+`latency_matrix_seconds.csv` the mean end-to-end wall-clock seconds, and
+`cost_matrix_usd.csv` the mean model USD per retained run (sandbox charges
+excluded). The published scoring rule counts flagged passes and timeouts as
+failures. [Configuration IDs](task_mean/configs.json) and
+[task IDs](task_mean/questions.json) identify the rows and columns.
+
+For replay, use the same 110 x 62 task means for both objective settings.
+The [count matrix](task_mean/cost_observation_counts.csv) gives the common
+denominator. Charge each observed cell its mean model USD multiplied by its
+own count. Summing those charges gives the exhaustive acquisition budget for
+the retained data. The generic three-objective loader reads deployment means;
+a budgeted runner must account for acquisition charges separately.
 
 ## Regeneration
 
