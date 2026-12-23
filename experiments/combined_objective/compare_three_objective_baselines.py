@@ -23,7 +23,7 @@ from experiments.combined_objective.offline_three_objective_random_search import
     VERSIONS, latest_under_checkpoint, simulate_three_objective_random_search,
 )
 from experiments.combined_objective.offline_pareto_baselines import METHODS as PARETO_METHODS
-from experiments.combined_objective.three_objective_metrics import load_three_objective_benchmark
+from experiments.combined_objective.three_objective_metrics import BENCHMARKS, load_three_objective_benchmark
 
 RESULTS = ROOT / "experiments/combined_objective/results/three_objective_20seed"
 METRICS = ("hypervolume", "relative_hv_regret", "generational_distance", "inverted_generational_distance")
@@ -365,7 +365,7 @@ def export(payloads: list[dict], output: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--benchmarks", nargs="+", choices=("mathqa", "hotpotqa"), default=["mathqa", "hotpotqa"])
+    parser.add_argument("--benchmarks", nargs="+", choices=tuple(BENCHMARKS), default=["mathqa", "hotpotqa"])
     parser.add_argument("--gittins-root", type=Path, default=RESULTS)
     parser.add_argument("--axes-root", type=Path, default=None,
                         help="Include Q,L,D-only Gittins, e.g. results/three_objective_axes_20seed")
